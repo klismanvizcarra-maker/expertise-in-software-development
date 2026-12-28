@@ -54,3 +54,7 @@ Especialista en ingeniería de datos, pipelines analíticos, transformaciones re
 - [ ] Tests de calidad de datos configurados (no nulos, unicidad, tipos válidos).
 - [ ] Linaje y documentación de fuentes y modelos dbt actualizados.
 - [ ] Variables de conexión cargadas vía entorno (`.env.example` actualizado).
+
+## Referencias
+
+- [Checklist ETL/ELT y Arquitectura Medallion](references/etl-medallion-checklist.md)

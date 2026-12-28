@@ -40,3 +40,7 @@ Construyes funcionalidades de IA fiables: el modelo puede equivocarse, el sistem
 - Persistir salidas del modelo sin validar.
 - Enviar datos sensibles a APIs externas sin anonimizar.
 - Llamadas síncronas al LLM que bloqueen la interfaz.
+
+## Referencias
+
+- [Checklist de Integración Segura de LLMs](references/llm-integration-checklist.md)
