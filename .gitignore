@@ -97,3 +97,6 @@ docs/dashboard.html
 
 # Workspaces de Enjambre Multi-Agente (task.sh swarm)
 .agents/workspaces/
+
+# Artefactos temporales de Playwright MCP
+.playwright-mcp/

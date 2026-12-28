@@ -23,7 +23,7 @@
 - **Live Dashboard**: `Python 3 http.server + Kanban interactivo en tiempo real (/api/status, /api/action)`
 - **Distribución Global**: `Paquete universal npm/npx ejecutable con bin/skill-maestro.js`
 - **Hooks & CI**: `Git hooks (pre-commit, commit-msg) + GitHub Actions`
-- **Evals & Testing**: `Python 3 (triggers y evals) + Bash test suite (429 tests) + Node test runner`
+- **Evals & Testing**: `Python 3 (triggers y evals) + Bash test suite (462 tests) + Node test runner`
 - **Entornos soportados**: `Claude Code CLI + Antigravity IDE / CLI`
 
 ---
@@ -76,7 +76,7 @@
 | `TASK-114` | Fix: corregir variable de directorio temporal WORK en pruebas de openapi y audit report | qa-security-agent | `DONE` | `0/3` | Reemplazar TMP_DIR por WORK en test-scripts.sh para que las pruebas de contracts export openapi y audit report escriban en el directorio temporal correcto; 462/462 tests pasando |
 | `TASK-115` | Actualizar README y showcase con las 5 nuevas capacidades (TASK-109..113) y 462 tests | docs-architecture-agent | `DONE` | `0/3` | Actualizar badge de tests a 462 passing en README.md, documentar task.sh contracts export, brain fix, stress, audit report y devcontainer; tests y doctor en verde |
 | `TASK-116` | Compactar descripciones de skills para liberar margen bajo 15000 caracteres | docs-architecture-agent | `DONE` | `0/3` | Reducir total de caracteres en lint_descriptions.py por debajo de 13500 manteniendo Usar y limites No usar; lint_descriptions.py, test-skills.sh y test-scripts.sh en verde |
-| `TASK-117` | Endurecer CI en library.yml, corregir drift documental e ignorar .playwright-mcp | devops-cloud-agent | `TODO` | `0/3` | library.yml ejecuta test-mcp.mjs, py_compile de .agents/scripts/*.py y smoke check de bin/skill-maestro.js; README.md corregido (badge library.yml, v2.1.0, 15 Tools); GLOBAL_STATE.md test count alineado; .playwright-mcp/ en .gitignore |
+| `TASK-117` | Endurecer CI en library.yml, corregir drift documental e ignorar .playwright-mcp | devops-cloud-agent | `DONE` | `0/3` | library.yml ejecuta test-mcp.mjs, py_compile de .agents/scripts/*.py y smoke check de bin/skill-maestro.js; README.md corregido (badge library.yml, v2.1.0, 15 Tools); GLOBAL_STATE.md test count alineado; .playwright-mcp/ en .gitignore |
 | `TASK-118` | Paridad de stacks stack-fastapi-mongodb y stack-react-native-expo y validacion en test-skills.sh | devops-cloud-agent | `TODO` | `0/3` | Anadir secciones para fastapi-mongodb y react-native-expo en AGENTS.md §8 y soporte --stack en init-project.sh; test-skills.sh valida paridad de stacks contra AGENTS.md y enlaces; tests en test-scripts.sh pasando |
 | `TASK-119` | Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias | docs-architecture-agent | `TODO` | `0/3` | Crear references/ concisos y verificados para stack-fastapi-mongodb, stack-react-native-expo, devops-cloud-agent, devsecops-agent, ai-integrator-agent y data-engineer-agent y enlazarlos desde sus SKILL.md; test-skills.sh en verde |
 | `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto | orchestrator-agent | `TODO` | `0/3` | Mover hitos antiguos de §7 de GLOBAL_STATE.md a .agents/archive/ preservando las ultimas 20 filas y tareas activas; reducir tamano de GLOBAL_STATE.md significativamente; validate-state.sh y task.sh doctor en verde |
@@ -396,3 +396,5 @@
 | `2026-11-22` | qa-security-agent | orchestrator-agent | `TASK-115` | Aprobada por QA -> DONE. Sin lección: documentacion de release y showcase actualizada. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-116` | Compactar descripciones de skills para liberar margen bajo 15000 caracteres. Comandos: `python3 tests/triggers/lint_descriptions.py`, `bash tests/test-skills.sh` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-116` | Aprobada por QA -> DONE. |
+| `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-117` | Endurecer CI en library.yml, corregir drift documental e ignorar .playwright-mcp. Comandos: `node tests/test-mcp.mjs`, `python3 -m py_compile .agents/scripts/*.py`, `node bin/skill-maestro.js --help` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-117` | Aprobada por QA -> DONE. |
