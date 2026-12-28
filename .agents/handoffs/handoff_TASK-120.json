@@ -1,0 +1,16 @@
+{
+  "task_id": "TASK-120",
+  "summary": "Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto",
+  "source_agent": "orchestrator-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:02:29Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/archive/history_2026-12-27.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" }
+  ],
+  "verification_commands": [
+    "./.agents/scripts/validate-state.sh",
+    "./.agents/scripts/task.sh doctor"
+  ]
+}
