@@ -62,8 +62,15 @@ print(f"✅ Contratos válidos: {count} endpoints definidos en {path}")
       [ -f "$oapi_script" ] || die "Script contracts-openapi.py no encontrado."
       exec python3 "$oapi_script" "$@"
       ;;
+    types)
+      shift
+      local types_script="$SCRIPT_DIR/contracts-types.py"
+      [ -f "$types_script" ] || types_script="$PROJECT_ROOT/.agents/scripts/contracts-types.py"
+      [ -f "$types_script" ] || die "Script contracts-types.py no encontrado."
+      exec python3 "$types_script" "$@"
+      ;;
     *)
-      die "Comando contracts desconocido: '$sub'"$'\n'"   Uso: ./task.sh contracts [validate [ruta]|mock [--port N] [--file ruta]|export openapi [--file ruta] [--output ruta]]"
+      die "Comando contracts desconocido: '$sub'"$'\n'"   Uso: ./task.sh contracts [validate [ruta]|mock [--port N] [--file ruta]|export openapi [--file ruta] [--output ruta]|types [--file ruta] [--output ruta]]"
       ;;
   esac
 }
