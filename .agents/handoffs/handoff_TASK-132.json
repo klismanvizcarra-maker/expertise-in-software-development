@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-132",
+  "summary": "Llevar ui-ux-agent al siguiente nivel: patrones por dominio y receta Tailwind v4 @theme",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:51:47Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-132.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/references/domain-ui-patterns.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/references/tailwind-v4-tokens.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" }
+  ],
+  "verification_commands": [
+    "bash tests/test-skills.sh",
+    "./.agents/scripts/task.sh doctor"
+  ]
+}
