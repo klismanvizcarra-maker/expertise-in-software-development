@@ -69,12 +69,23 @@
   | :--- | :--- | :--- |
   | [p. ej. Ubicación en tiempo real] | [...] | `mobile-agent`, `async-jobs` |
 
-## 6. Preguntas abiertas para el usuario
+## 6. Experimentos de validación (1–2 semanas)
+| Hipótesis falsable | Experimento | Métrica de éxito / descarte |
+| :--- | :--- | :--- |
+| [Si ofrecemos X a Y, Z% hará W] | [Landing / entrevista a 5 usuarios / prototipo] | [≥ X% éxito · < Y% descarte] |
+
+## 7. Input directo para PRD (`product-manager-agent`)
+- **Actores principales**: [...]
+- **Top-3 dolores citados**: [...]
+- **Must have justificados (con fuente)**: [...]
+- **Riesgos regulatorios abiertos**: [...]
+
+## 8. Preguntas abiertas para el usuario
 1. [...]
 
-## 7. Siguientes pasos
+## 9. Siguientes pasos
 - PRD y historias de usuario: `product-manager-agent` (`docs/product/`).
 - Decisiones de tecnología o arquitectura: `docs-architecture-agent` (ADR).
 
-## 8. Fuentes
-[1] Título — URL (consultado AAAA-MM-DD)
+## 10. Fuentes
+[1] Título — URL (Nivel A/B/C · consultado AAAA-MM-DD)
