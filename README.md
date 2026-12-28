@@ -4,7 +4,7 @@
 
 [![CI Librería](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml/badge.svg)](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml)
 [![npm version](https://img.shields.io/npm/v/skill-maestro.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/skill-maestro)
-![Version](https://img.shields.io/badge/version-v2.1.0-blue.svg?style=flat-square)
+![Version](https://img.shields.io/badge/version-v2.2.0-blue.svg?style=flat-square)
 ![Tests](https://img.shields.io/badge/tests-462%20passing-success.svg?style=flat-square)
 ![Skills](https://img.shields.io/badge/skills-56%20expertos-success.svg?style=flat-square)
 ![Architecture](https://img.shields.io/badge/governance-multi--agent-purple.svg?style=flat-square)
@@ -27,7 +27,7 @@
  * ╠══════════════════════════════════════════════════════════════════════════════╣
  * ║  SYSTEM   : SKILL MAESTRO — Enterprise Multi-Agent Operating System         ║
  * ║  CREATOR  : Klisman Vizcarra                                                ║
- * ║  VERSION  : v2.1.0 Enterprise Edition                                       ║
+ * ║  VERSION  : v2.2.0 Enterprise Edition                                       ║
  * ║  TARGETS  : Claude Code & Google Antigravity IDE                            ║
  * ╚══════════════════════════════════════════════════════════════════════════════╝
  */
@@ -37,11 +37,11 @@
 
 ---
 
-## 🏛️ Arquitectura del Sistema v2.1.0
+## 🏛️ Arquitectura del Sistema v2.2.0
 
 ```text
  ┌─────────────────────────────────────────────────────────────────────────────┐
- │                       SKILL MAESTRO v2.1.0 CORE                             │
+ │                       SKILL MAESTRO v2.2.0 CORE                             │
  └──────┬──────────────────────┬──────────────────────┬─────────────────┬──────┘
         │                      │                      │                 │
         ▼                      ▼                      ▼                 ▼
