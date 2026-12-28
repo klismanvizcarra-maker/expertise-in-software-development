@@ -57,3 +57,7 @@ El `user-testing-agent` actúa como el **usuario final humano**. A diferencia de
 - Prohibido emitir reportes de rechazo genéricos ("falla el formulario") sin los pasos de reproducción humana del 1 al N.
 - Prohibido omitir la prueba de viewport móvil en funcionalidades que impacten pantallas web públicas o de usuario.
 - Prohibido suplantar la auditoría de seguridad OWASP o ejecución de unit tests: esa labor es exclusiva de `qa-security-agent`.
+
+## Referencias
+
+- [Checklist de Pruebas Exploratorias de Usuario (UAT)](references/uat-checklist.md)

@@ -49,3 +49,7 @@ Si trabajas sobre una `TASK-XXX` asignada a ti, ejecuta `./.agents/scripts/task.
 - Escribir código ejecutable en `src/`, `server/`, `apps/` o `mobile/`.
 - Entregar especificaciones de pantallas sin estados vacíos, de carga o de error.
 - Introducir requisitos fuera del MVP acordado sin la autorización explícita del usuario (*scope creep*).
+
+## Referencias
+
+- [Checklist de Especificación de Producto (PRD)](references/prd-checklist.md)

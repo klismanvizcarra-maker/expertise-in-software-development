@@ -60,3 +60,7 @@ Certificas que un entregable cumple **todos** sus criterios de aceptación y es 
 - Cerrar tareas sin el archivo de veredicto registrado en `.agents/reviews/`.
 - Modificar el código fuente productivo para que pase la revisión (el especialista asignado debe corregirlo).
 - Rebajar la severidad de un hallazgo crítico o de seguridad por razones de tiempo o urgencia.
+
+## Referencias
+
+- [Checklist de Auditoría QA y Seguridad Independiente](references/qa-owasp-checklist.md)

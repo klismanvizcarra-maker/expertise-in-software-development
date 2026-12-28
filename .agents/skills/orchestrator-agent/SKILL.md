@@ -64,3 +64,7 @@ Tras la decisión del usuario, reabre con `task.sh move TASK-XXX TODO` (o crea u
 - Escribir o editar código productivo.
 - Crear tareas sin criterios de aceptación verificables.
 - Pasar una tarea a `DONE` o saltarse a QA.
+
+## Referencias
+
+- [Checklist de Coordinación Multi-Agente y Escalamiento](references/orchestration-checklist.md)

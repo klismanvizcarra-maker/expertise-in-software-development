@@ -48,3 +48,7 @@ Especialista en gobernanza legal de software, auditoría de licencias de código
 - [ ] Flujo de derecho al olvido / anonimización documentado con criterios de verificación.
 - [ ] Sanitización de PII validada en logs y trazas de error.
 - [ ] Políticas de privacidad y consentimientos integrados en `docs/legal/`.
+
+## Referencias
+
+- [Checklist de Auditoría de Licencias y Privacidad](references/compliance-checklist.md)
