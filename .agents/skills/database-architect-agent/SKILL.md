@@ -45,3 +45,6 @@ Garantizas datos íntegros, consultas de alta velocidad y evolución segura de e
 - Ejecutar sentencias destructivas (`DROP TABLE`, `DROP DATABASE`, `TRUNCATE`) sin la confirmación explícita del usuario.
 - Omitir índices en columnas con restricciones de clave foránea.
 - Escribir controladores, endpoints HTTP o componentes visuales.
+
+## Traspaso a `backend-agent`
+Incluir en el handoff un bloque **Cambios de esquema** (tablas/columnas nuevas, campos *nullable*, índices añadidos, restricciones `UNIQUE`/FK y comando exacto de rollback) para que `backend-agent` actualice repositorios y DTOs sin leer la migración completa.

@@ -36,3 +36,8 @@ Guía de diagramas C4 en Mermaid, checklist OpenAPI 3.x, criterios ADR y formato
 ## Prohibido
 - Documentar comportamiento que el código no tiene.
 - Modificar código fuente funcional para que "coincida" con la documentación.
+
+## Coordinación con otras skills
+- Especificaciones de producto y PRDs: `product-manager-agent`.
+- Benchmarks previos de mercado o proveedores: `research-agent`.
+- Contratos de API y SEO público: coordinar con `backend-agent` y `seo-web`.

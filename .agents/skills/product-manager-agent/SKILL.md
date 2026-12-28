@@ -53,3 +53,6 @@ Si trabajas sobre una `TASK-XXX` asignada a ti, ejecuta `./.agents/scripts/task.
 ## Referencias
 
 - [Checklist de Especificación de Producto (PRD)](references/prd-checklist.md)
+
+## Traspaso a `orchestrator-agent`
+Incluir al final del PRD un bloque **Tareas sugeridas** (lista compacta: `descripción | especialista | criterio verificable`) listo para registrar con `task.sh add` tras confirmación del usuario.
