@@ -5,7 +5,7 @@
 # (.claude/skills + CLAUDE.md + .mcp.json) desde una única fuente.
 # ==============================================================================
 # Uso:
-#   ./init-project.sh "Mi Proyecto" "/ruta/al/nuevo/proyecto" [--copy] [--stack nextjs|angular|fastapi|nuxt|react-vite|nestjs] [--ci] [--lang en|es]
+#   ./init-project.sh "Mi Proyecto" "/ruta/al/nuevo/proyecto" [--copy] [--stack nextjs|angular|fastapi|fastapi-mongodb|nuxt|react-vite|nestjs|expo] [--ci] [--lang en|es]
 #   ./init-project.sh --adopt ["/ruta/al/proyecto-existente"] [--stack ...] [--ci] [--copy] [--lang en|es]
 #   O simplemente: ./init-project.sh "Mi Proyecto"
 #
@@ -13,7 +13,7 @@
 #   --copy               Copia las skills en .claude/skills en vez de crear un enlace
 #                        simbólico (útil en Windows o si el repositorio no admite symlinks).
 #   --stack <nombre>     Pre-configura el stack tecnológico en GLOBAL_STATE.md sin
-#                        placeholders (opciones: nextjs | angular | fastapi | nuxt | react-vite | nestjs).
+#                        placeholders (opciones: nextjs | angular | fastapi | fastapi-mongodb | nuxt | react-vite | nestjs | expo).
 #   --ci                 Instala el pipeline de GitHub Actions (.github/workflows/audit.yml)
 #                        a partir de ci_workflow_template.yml sin sobrescribir si ya existe.
 #   --adopt              Adopta un repositorio existente (brownfield): instala .agents/,
@@ -76,7 +76,7 @@ while [ $# -gt 0 ]; do
       ;;
     --stack)
       if [ -z "${2:-}" ] || [ "${2#-}" != "$2" ]; then
-        echo "❌ ERROR: --stack requiere un valor (nextjs, angular, fastapi, nuxt, react-vite o nestjs)." >&2
+        echo "❌ ERROR: --stack requiere un valor (nextjs, angular, fastapi, fastapi-mongodb, nuxt, react-vite, nestjs o expo)." >&2
         exit 1
       fi
       SELECTED_STACK="$2"
@@ -85,7 +85,7 @@ while [ $# -gt 0 ]; do
     --stack=*)
       SELECTED_STACK="${1#*=}"
       if [ -z "$SELECTED_STACK" ]; then
-        echo "❌ ERROR: --stack= requiere un valor (nextjs, angular, fastapi, nuxt, react-vite o nestjs)." >&2
+        echo "❌ ERROR: --stack= requiere un valor (nextjs, angular, fastapi, fastapi-mongodb, nuxt, react-vite, nestjs o expo)." >&2
         exit 1
       fi
       shift
@@ -112,10 +112,10 @@ fi
 
 if [ -n "$SELECTED_STACK" ]; then
   case "$SELECTED_STACK" in
-    nextjs|angular|fastapi|nuxt|react-vite|nestjs) ;;
+    nextjs|angular|fastapi|fastapi-mongodb|nuxt|react-vite|nestjs|expo) ;;
     *)
       echo "❌ ERROR: Stack desconocido: '$SELECTED_STACK'." >&2
-      echo "   Valores permitidos: nextjs, angular, fastapi, nuxt, react-vite, nestjs." >&2
+      echo "   Valores permitidos: nextjs, angular, fastapi, fastapi-mongodb, nuxt, react-vite, nestjs, expo." >&2
       exit 1
       ;;
   esac
@@ -174,8 +174,10 @@ if [ "$IS_INTERACTIVE" -eq 1 ]; then
     echo "  4) Nuxt 3 (Vue 3, Nitro, Drizzle, PostgreSQL)"
     echo "  5) React 19 + Vite (Node, Tailwind)"
     echo "  6) NestJS (TypeScript, Prisma, PostgreSQL)"
-    echo "  7) Definir después en /iniciar-proyecto"
-    printf 'Opción [1-7] (por defecto 1): '
+    echo "  7) FastAPI + MongoDB (Python, Motor, Beanie)"
+    echo "  8) React Native + Expo (iOS/Android, Expo Router)"
+    echo "  9) Definir después en /iniciar-proyecto"
+    printf 'Opción [1-9] (por defecto 1): '
     read -r RESP_STACK || true
     case "$RESP_STACK" in
       2) SELECTED_STACK="angular" ;;
@@ -183,7 +185,9 @@ if [ "$IS_INTERACTIVE" -eq 1 ]; then
       4) SELECTED_STACK="nuxt" ;;
       5) SELECTED_STACK="react-vite" ;;
       6) SELECTED_STACK="nestjs" ;;
-      7) SELECTED_STACK="" ;;
+      7) SELECTED_STACK="fastapi-mongodb" ;;
+      8) SELECTED_STACK="expo" ;;
+      9) SELECTED_STACK="" ;;
       *) SELECTED_STACK="nextjs" ;;
     esac
   fi
@@ -544,6 +548,30 @@ with open(dst, 'w', encoding='utf-8') as f:
       "$TARGET_DIR/GLOBAL_STATE.md"
     rm -f "$TARGET_DIR/GLOBAL_STATE.md.bak"
     echo "   (Stack NestJS configurado en GLOBAL_STATE.md)"
+  elif [ "$SELECTED_STACK" = "fastapi-mongodb" ]; then
+    sed -i.bak \
+      -e "s|- \*\*Frontend\*\*:.*|- **Frontend**: \`Independiente (consume el contrato OpenAPI de /openapi.json)\`|g" \
+      -e "s|- \*\*Backend\*\*:.*|- **Backend**: \`Python 3.12+ con FastAPI, lifespan async y Pydantic v2\`|g" \
+      -e "s|- \*\*Persistencia\*\*:.*|- **Persistencia**: \`MongoDB con Motor y ODM Beanie (índices explícitos)\`|g" \
+      -e "s|- \*\*Autenticación\*\*:.*|- **Autenticación**: \`JWT con OAuth2PasswordBearer y hash Argon2/bcrypt\`|g" \
+      -e "s|- \*\*Infraestructura & Despliegue\*\*:.*|- **Infraestructura \& Despliegue**: \`Docker multi-etapa + MongoDB Atlas / replicaset\`|g" \
+      -e "s|Elección del stack base|Elección del stack FastAPI + MongoDB (stack-fastapi-mongodb)|g" \
+      -e "s|\[Breve descripción[^]]*\]|API asíncrona en Python con FastAPI, Motor y Beanie sobre MongoDB.|g" \
+      "$TARGET_DIR/GLOBAL_STATE.md"
+    rm -f "$TARGET_DIR/GLOBAL_STATE.md.bak"
+    echo "   (Stack FastAPI+MongoDB configurado en GLOBAL_STATE.md)"
+  elif [ "$SELECTED_STACK" = "expo" ]; then
+    sed -i.bak \
+      -e "s|- \*\*Frontend\*\*:.*|- **Frontend**: \`React Native con Expo SDK 52+ y Expo Router (iOS/Android)\`|g" \
+      -e "s|- \*\*Backend\*\*:.*|- **Backend**: \`API REST/GraphQL externa consumida con TanStack Query\`|g" \
+      -e "s|- \*\*Persistencia\*\*:.*|- **Persistencia**: \`Almacenamiento local con MMKV / SQLite y caché offline\`|g" \
+      -e "s|- \*\*Autenticación\*\*:.*|- **Autenticación**: \`Tokens seguros en Expo SecureStore con refresh automático\`|g" \
+      -e "s|- \*\*Infraestructura & Despliegue\*\*:.*|- **Infraestructura \& Despliegue**: \`EAS Build \& Submit (App Store / Google Play)\`|g" \
+      -e "s|Elección del stack base|Elección del stack React Native + Expo (stack-react-native-expo)|g" \
+      -e "s|\[Breve descripción[^]]*\]|Aplicación móvil multiplataforma con React Native, Expo Router y TanStack Query.|g" \
+      "$TARGET_DIR/GLOBAL_STATE.md"
+    rm -f "$TARGET_DIR/GLOBAL_STATE.md.bak"
+    echo "   (Stack React Native+Expo configurado en GLOBAL_STATE.md)"
   fi
 fi
 
