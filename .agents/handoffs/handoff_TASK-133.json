@@ -1,0 +1,20 @@
+{
+  "task_id": "TASK-133",
+  "summary": "Completar ultimas 4 evals de agentes (orchestrator, product-manager, docs-architecture, user-testing)",
+  "source_agent": "qa-security-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:55:00Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-133.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/evals.json" },
+    { "type": "file", "path": "tests/evals/fixtures/docs_adr.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/orchestrator_blocked.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/pm_prd.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/uat_report.sh" }
+  ],
+  "verification_commands": [
+    "python3 tests/evals/run_evals.py --verify-baselines --only orchestrator-escalation-blocked,pm-prd-handoff-bridge,docs-adr-linked,uat-login-report"
+  ]
+}
