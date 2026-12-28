@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-127",
+  "summary": "Mejorar cerebro: ampliar brain lint (LL-004/LL-021/LL-024), reglas declarativas y deteccion de ambitos muertos",
+  "source_agent": "devops-cloud-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:22:55Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/brain/lint_rules.json" },
+    { "type": "file", "path": ".agents/scripts/brain-lib.sh" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/test-scripts.sh" }
+  ],
+  "verification_commands": [
+    "./.agents/scripts/task.sh brain lint",
+    "./.agents/scripts/task.sh brain doctor",
+    "./.agents/scripts/task.sh brain search eval"
+  ]
+}

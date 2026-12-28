@@ -396,6 +396,10 @@ cp "$WORK/clib.bak" .agents/scripts/contracts-lib.sh
 cp .agents/scripts/swarm-lib.sh "$WORK/slib.bak" && rm .agents/scripts/swarm-lib.sh
 check "sin swarm-lib.sh task.sh falla con un mensaje claro" '$T list 2>&1 | grep -q "instalación incompleta" && ! $T list >/dev/null 2>&1'
 cp "$WORK/slib.bak" .agents/scripts/swarm-lib.sh
+printf '%s\n' '{"rules":[{"id":"CUSTOM-99","glob":"bad.js","pattern":"eval\\(","message":"sin eval"}]}' > .agents/brain/lint_rules.json
+printf 'eval("1")\n' > bad.js
+check "brain lint aplica reglas declarativas de lint_rules.json" '! $T brain lint bad.js >/dev/null 2>&1 && $T brain lint bad.js 2>&1 | grep -q "CUSTOM-99"'
+rm -f bad.js .agents/brain/lint_rules.json
 cd "$WORK" || exit 1
 
 # ------------------------------------------------------------------------------
