@@ -90,6 +90,7 @@
 | `TASK-128` | Mejorar skill research-agent: modos quick/full, evaluacion tecnica, fuentes A/B/C, subagentes, experimentos e input para PRD | docs-architecture-agent | `DONE` | `0/3` | Anadir references/evaluacion-tecnica.md; actualizar SKILL.md de research-agent con modos quick/full, escala de fuentes A/B/C y frescura, investigacion paralela con subagentes e hipotesis falsables; anadir bloque Input directo para PRD en research_report_template.md; test-skills.sh y lint_descriptions.py en verde |
 | `TASK-129` | Anadir evals con mutantes negativos para 5 agentes (ai-integrator, devsecops, data-engineer, compliance-legal, mobile) | qa-security-agent | `DONE` | `0/3` | Crear 5 evals con fixtures ejecutables en tests/evals/evals.json (total 30); verificar FAIL_INIT con run_evals.py --verify-baselines y matriz de mutantes negativos (LL-017/LL-021) |
 | `TASK-130` | Mejorar coordinacion de agentes: puentes PRD/BD, enlaces cruzados y paridad automatica en test-skills.sh | docs-architecture-agent | `DONE` | `0/3` | Anadir bloque de traspaso a orchestrator en product-manager-agent y a backend en database-architect-agent; anadir enlaces de coordinacion en mobile-agent, ui-ux-agent, docs-architecture-agent; validar paridad de *-agent contra AGENTS.md y GLOBAL_STATE.md en tests/test-skills.sh |
+| `TASK-131` | Mejorar ui-ux-agent: guia de calidad visual anti-slop, traspaso a frontend y eval de contraste WCAG | docs-architecture-agent | `DONE` | `0/3` | Anadir references/design-quality-patterns.md; actualizar ui-ux-agent/SKILL.md con verificacion visual, matriz de estados y traspaso a frontend-agent; anadir eval ui-ux-tokens-contrast con fixture ejecutable, FAIL_INIT y mutantes negativos en tests/evals/evals.json; test-skills.sh y doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -158,3 +159,5 @@
 | `2026-12-27` | orchestrator-agent | orchestrator-agent | `TASK-129` | Aprobada por QA -> DONE. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-130` | Mejorar coordinacion de agentes: puentes PRD/BD, enlaces cruzados y paridad automatica en test-skills.sh. Comandos: `bash tests/test-skills.sh`, `./.agents/scripts/task.sh doctor` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-130` | Aprobada por QA -> DONE. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-131` | Mejorar ui-ux-agent: guia de calidad visual anti-slop, traspaso a frontend y eval de contraste WCAG. Comandos: `bash tests/test-skills.sh`, `python3 tests/evals/run_evals.py --verify-baselines --only ui-ux-tokens-contrast` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-131` | Aprobada por QA -> DONE. |

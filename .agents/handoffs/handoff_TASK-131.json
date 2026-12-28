@@ -1,0 +1,20 @@
+{
+  "task_id": "TASK-131",
+  "summary": "Mejorar ui-ux-agent: guia de calidad visual anti-slop, traspaso a frontend y eval de contraste WCAG",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:49:16Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-131.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/references/design-quality-patterns.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/evals.json" },
+    { "type": "file", "path": "tests/evals/fixtures/ui_ux_tokens.sh" }
+  ],
+  "verification_commands": [
+    "bash tests/test-skills.sh",
+    "python3 tests/evals/run_evals.py --verify-baselines --only ui-ux-tokens-contrast"
+  ]
+}
