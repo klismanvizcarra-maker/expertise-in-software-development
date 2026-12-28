@@ -1,6 +1,6 @@
 ---
 name: qa-review
-description: Veredicto de QA de una tarea en IN_REVIEW_QA - tests y build propios, cada criterio de aceptación, seguridad, y aprobación (close) o rechazo (reject) con límite de 3. Usar cuando piden revisar o aprobar una TASK-XXX. Sin tarea en revisión, usar qa-security-agent.
+description: Veredicto QA de tarea en IN_REVIEW_QA: tests/build propios, criterios, seguridad y close o reject (límite 3). Usar al revisar una TASK-XXX. Sin tarea en revisión, usar qa-security-agent.
 ---
 
 # /qa-review — Veredicto Independiente de QA

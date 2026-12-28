@@ -1,6 +1,6 @@
 ---
 name: testing-strategy
-description: Estrategia de pruebas unitarias, de integración y de contrato - pirámide, fakes frente a mocks, BD aislada por test y determinismo contra la inestabilidad. Usar al planificar o estabilizar suites. No usar para E2E en navegador (e2e-testing) ni el veredicto de QA (qa-review).
+description: Estrategia de tests unitarios, integración y contrato: pirámide, fakes vs mocks, BD aislada y determinismo. Usar al planificar o estabilizar suites. No usar para E2E (e2e-testing) ni veredicto QA (qa-review).
 ---
 
 # Estrategia de Pruebas (Testing Strategy)

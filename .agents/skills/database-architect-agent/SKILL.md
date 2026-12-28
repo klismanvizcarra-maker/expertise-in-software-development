@@ -1,6 +1,6 @@
 ---
 name: database-architect-agent
-description: Diseña la persistencia - modelado relacional o NoSQL, migraciones reversibles, índices, EXPLAIN, transacciones, concurrencia y seeds. Usar al crear o cambiar tablas, escribir migraciones u optimizar consultas lentas. No usar para endpoints (backend-agent).
+description: Persistencia: modelado relacional/NoSQL, migraciones reversibles, índices, EXPLAIN, transacciones y seeds. Usar al crear/cambiar tablas, migraciones o SQL lento. No usar para endpoints (backend-agent).
 ---
 
 # Database Architect Agent

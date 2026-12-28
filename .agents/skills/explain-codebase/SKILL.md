@@ -1,6 +1,6 @@
 ---
 name: explain-codebase
-description: Explica en lenguaje claro, sin modificar archivos, cómo está organizado el repositorio - carpetas, modelos, flujo cliente-servidor y dependencias críticas. Usar cuando alguien quiere entender el código. No usar para documentación formal (docs-architecture-agent) ni guía de bienvenida (onboarding).
+description: Explica el repositorio sin modificar archivos: carpetas, modelos, flujo cliente-servidor y dependencias. Usar para entender código existente. No usar para docs formales (docs-architecture-agent) ni guía de ingreso (onboarding).
 ---
 
 # /explain-codebase — Explicación Guiada del Repositorio para Humanos

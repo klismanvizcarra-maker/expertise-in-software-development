@@ -1,6 +1,6 @@
 ---
 name: aprobar
-description: Punto de control humano - presenta plan, arquitectura o cambios críticos y pausa la tarea (task.sh hold) hasta el visto bueno (task.sh approve). Usar al pedir aprobación antes de código masivo o hitos de arquitectura. No usar para QA (qa-review).
+description: Punto de control humano: presenta plan o arquitectura y pausa (task.sh hold) hasta aprobación (task.sh approve). Usar al pedir aprobación antes de código masivo o hitos. No usar para QA (qa-review).
 ---
 
 # /aprobar — Punto de Control Human-in-the-Loop

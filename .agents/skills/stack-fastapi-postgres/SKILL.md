@@ -1,6 +1,6 @@
 ---
 name: stack-fastapi-postgres
-description: Stack de API Python con FastAPI, SQLAlchemy 2 async y Alembic sobre PostgreSQL - routers, dependencias, migraciones, pytest y ruff. Usar cuando el proyecto sea una API FastAPI relacional. No usar con MongoDB (stack-fastapi-mongodb).
+description: API Python FastAPI + SQLAlchemy 2 async + Alembic/PostgreSQL: routers, deps, migraciones, pytest y ruff. Usar cuando el proyecto sea FastAPI relacional. No usar con MongoDB (stack-fastapi-mongodb).
 ---
 
 # Stack: FastAPI + SQLAlchemy 2 + Alembic + PostgreSQL

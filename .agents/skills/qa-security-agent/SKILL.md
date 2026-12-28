@@ -1,6 +1,6 @@
 ---
 name: qa-security-agent
-description: Calidad y seguridad con veto - pruebas, auditoría OWASP Top 10, IDOR, secretos y auth, y bug reports con severidad. Usar para auditar seguridad, antes de un release o al investigar un bug reportado. No usar para implementar ni para seguridad desde el diseño (security-hardening).
+description: Calidad y seguridad con veto: pruebas, OWASP Top 10, IDOR, secretos, auth y bug reports. Usar para auditar seguridad, pre-release o bugs reportados. No usar para seguridad de diseño (security-hardening).
 ---
 
 # QA & Security Agent

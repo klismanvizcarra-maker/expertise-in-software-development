@@ -1,6 +1,6 @@
 ---
 name: aprender
-description: Registra una lección aprendida (causa raíz, solución y rutas) o deuda técnica aceptada en el cerebro del proyecto. Usar tras resolver un bug no trivial o una sorpresa del stack, o cuando dicen "recuerda esto" o "anota esta lección".
+description: Registra lecciones aprendidas (causa raíz, solución, rutas) o deuda técnica en el cerebro. Usar tras un bug no trivial o si piden recordar una lección.
 ---
 
 # /aprender — Memoria Permanente

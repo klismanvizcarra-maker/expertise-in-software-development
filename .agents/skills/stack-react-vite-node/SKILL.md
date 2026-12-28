@@ -1,6 +1,6 @@
 ---
 name: stack-react-vite-node
-description: Stack SPA React 19 con Vite y Tailwind más servidor Node (Express o Hono) y TanStack Query - proxy de desarrollo y estado asíncrono. Usar cuando el proyecto sea una SPA con Vite. No usar para Next.js (stack-nextjs-tailwind-prisma).
+description: SPA React 19 + Vite + Tailwind + Node (Express/Hono) + TanStack Query. Usar cuando sea SPA con Vite. No usar para Next.js (stack-nextjs-tailwind-prisma).
 ---
 
 # Stack: React 19 + Vite + Tailwind CSS + Node.js + PostgreSQL

@@ -1,6 +1,6 @@
 ---
 name: ui-ux-agent
-description: Sistema de diseño - tokens CSS de color, tipografía y espaciado, temas claro y oscuro, micro-animaciones, accesibilidad visual y auditorías heurísticas de UX. Usar al crear la identidad visual o cuando una interfaz se ve genérica o inconsistente. No usar para lógica de vistas (frontend-agent).
+description: Sistema de diseño: tokens CSS (color, tipografía, espaciado), temas claro/oscuro, micro-animaciones, a11y visual y heurísticas UX. Usar para identidad visual o UI inconsistente. No usar para lógica de vistas (frontend-agent).
 ---
 
 # UI/UX & Design System Agent

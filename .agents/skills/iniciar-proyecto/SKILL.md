@@ -1,6 +1,6 @@
 ---
 name: iniciar-proyecto
-description: Arranca un proyecto nuevo: chequeo pre-vuelo doctor --kickoff, entrevista de arquitectura y 5 tareas fundacionales. Usar al empezar o con placeholders en GLOBAL_STATE.md. No usar en repositorios ya construidos (adoptar-proyecto).
+description: Arranca proyecto nuevo: doctor --kickoff, entrevista de arquitectura y 5 tareas fundacionales. Usar al empezar o con placeholders en GLOBAL_STATE.md. No usar en repos existentes (adoptar-proyecto).
 ---
 
 # /iniciar-proyecto — Kickoff y Arranque de Desarrollo

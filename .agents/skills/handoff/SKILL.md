@@ -1,6 +1,6 @@
 ---
 name: handoff
-description: Entrega formal de una tarea terminada a QA - checklist del rol, tests, build, secretos, commit, comandos de verificación y paso a IN_REVIEW_QA. Usar cuando un especialista termina una TASK-XXX o dicen "listo para QA". No usar para emitir el veredicto (qa-review).
+description: Entrega formal a QA: checklist, tests, build, secretos, commit, verificación y paso a IN_REVIEW_QA. Usar al terminar una TASK-XXX o decir 'listo para QA'. No usar para veredicto (qa-review).
 ---
 
 # /handoff — Entrega Formal a QA

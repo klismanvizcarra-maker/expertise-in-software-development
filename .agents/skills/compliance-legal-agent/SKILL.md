@@ -1,6 +1,6 @@
 ---
 name: compliance-legal-agent
-description: Cumplimiento legal - licencias open source (copyleft GPL/AGPL), privacidad GDPR/CCPA/HIPAA, anonimización de PII y consentimiento de cookies. Usar al revisar licencias o datos personales. No usar para vulnerabilidades (qa-security-agent) ni pipelines (devsecops-agent).
+description: Cumplimiento legal: licencias OSS (GPL/AGPL), privacidad GDPR/CCPA/HIPAA, anonimización PII y cookies. Usar al revisar licencias o datos personales. No usar para vulnerabilidades (qa-security-agent) ni CI (devsecops-agent).
 ---
 
 # Compliance & Legal Agent

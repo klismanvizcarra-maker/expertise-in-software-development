@@ -1,6 +1,6 @@
 ---
 name: probar-usuario
-description: Sesión guiada de UAT en navegador que ejecuta user-testing-agent - levanta el entorno, recorre flujos como una persona real y gestiona rechazo y re-verificación. Usar cuando una funcionalidad está lista para validarse en navegador. No usar para auditar código (qa-review) ni E2E (e2e-testing).
+description: Sesión guiada de UAT en navegador con user-testing-agent: levanta entorno, recorre flujos reales y gestiona rechazo/re-verificación. Usar cuando está listo para validar antes de QA. No usar para auditar código (qa-review) ni E2E (e2e-testing).
 ---
 
 # /probar-usuario — Sesión Interactiva de Pruebas de Usuario (UAT)

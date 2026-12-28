@@ -1,6 +1,6 @@
 ---
 name: stack-nextjs-tailwind-prisma
-description: Stack Next.js 15 App Router con React 19, Tailwind, Prisma y Zod - Server Components, Server Actions y frontera cliente/servidor. Usar cuando el proyecto use Next.js. No usar para SPA con Vite (stack-react-vite-node).
+description: Next.js 15 App Router + React 19 + Tailwind + Prisma + Zod: Server Components/Actions. Usar cuando el proyecto use Next.js. No usar para SPA Vite (stack-react-vite-node).
 ---
 
 # Stack: Next.js + Tailwind CSS + Prisma + PostgreSQL
