@@ -86,6 +86,7 @@
 | `TASK-124` | Completar references/ en los 5 agentes restantes (compliance, orchestrator, product-manager, qa-security, user-testing) | docs-architecture-agent | `DONE` | `0/3` | Crear references/ concisos y verificados para los 5 agentes restantes y enlazarlos desde sus SKILL.md; 17/17 agentes con references/ y test-skills.sh en verde |
 | `TASK-125` | Ampliar tests/evals con evals de web-performance y seo-web con matriz de mutantes negativos | qa-security-agent | `DONE` | `0/3` | Anadir evals web-performance-lcp-cache y seo-web-meta-jsonld con fixtures ejecutables, verificacion FAIL_INIT y matriz de mutantes negativos en tests/evals/evals.json |
 | `TASK-126` | Release v2.2.0: bump de version, CHANGELOG desde git log v2.1.0..HEAD y tag v2.2.0 | docs-architecture-agent | `DONE` | `0/3` | Actualizar .agents/VERSION y package.json a 2.2.0; documentar [2.2.0] en CHANGELOG.md contrastado con git log v2.1.0..HEAD (LL-019); doctor y tests en verde; tag v2.2.0 |
+| `TASK-127` | Mejorar cerebro: ampliar brain lint (LL-004/LL-021/LL-024), reglas declarativas y deteccion de ambitos muertos | devops-cloud-agent | `DONE` | `0/3` | Anadir reglas LL-004, LL-021 y LL-024 y soporte de .agents/brain/lint_rules.json en brain-lib.sh; brain doctor avisa de ambitos muertos (globs sin coincidencia); brain search/for ponderan reincidencias; tests en test-scripts.sh pasando y doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -146,3 +147,5 @@
 | `2026-12-27` | orchestrator-agent | orchestrator-agent | `TASK-125` | Aprobada por QA -> DONE. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-126` | Release v2.2.0: bump de version, CHANGELOG desde git log v2.1.0..HEAD y tag v2.2.0. Comandos: `./.agents/scripts/task.sh doctor`, `python3 tests/triggers/lint_descriptions.py`, `node tests/test-mcp.mjs` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-126` | Aprobada por QA -> DONE. |
+| `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-127` | Mejorar cerebro: ampliar brain lint (LL-004/LL-021/LL-024), reglas declarativas y deteccion de ambitos muertos. Comandos: `./.agents/scripts/task.sh brain lint`, `./.agents/scripts/task.sh brain doctor`, `./.agents/scripts/task.sh brain search eval` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-127` | Aprobada por QA -> DONE. |
