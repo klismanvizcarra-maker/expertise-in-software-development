@@ -8,7 +8,7 @@
  */
 
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, resolve, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createInterface } from 'node:readline/promises';
@@ -48,6 +48,8 @@ Commands:
   kickoff                   Run pre-flight environment checks (Node, Python, Git, Docker, ports)
   doctor [--kickoff]        Run 5-stage health check, secret scan, and brain linter
   update [path]             Update installed skills, hooks, and scripts to latest
+  update-all [dir]          Auto-update all projects containing .agents/VERSION inside <dir>
+                            Options: --dry-run (list detected projects without modifying)
   serve [--port <port>]     Start real-time interactive Live Dashboard (default: 4200)
   ui                        Alias for 'serve'
   swarm [status|list|run]   Coordinate concurrent multi-agent branches & workspaces
@@ -229,6 +231,45 @@ async function main() {
     case 'update': {
       const initScript = resolve(PKG_ROOT, '.agents/scripts/init-project.sh');
       runScript('bash', [initScript, '--update', ...args.slice(1)]);
+      break;
+    }
+    case 'update-all': {
+      const dryRun = args.includes('--dry-run');
+      const targetArg = args.slice(1).find((a) => !a.startsWith('-'));
+      const baseDir = resolve(targetArg || process.cwd());
+      if (!existsSync(baseDir)) {
+        console.error(`❌ Directorio no encontrado: ${baseDir}`);
+        process.exit(1);
+      }
+      const initScript = resolve(PKG_ROOT, '.agents/scripts/init-project.sh');
+      const entries = readdirSync(baseDir, { withFileTypes: true })
+        .filter((e) => e.isDirectory())
+        .map((e) => resolve(baseDir, e.name))
+        .filter((dir) => resolve(dir) !== resolve(PKG_ROOT))
+        .filter((dir) => existsSync(resolve(dir, '.agents/VERSION')));
+      if (entries.length === 0) {
+        console.log(`ℹ️  No se encontraron proyectos con .agents/VERSION en ${baseDir}`);
+        break;
+      }
+      console.log(`🔄 Proyectos detectados en ${baseDir}: ${entries.length} (destino: v${VERSION})${dryRun ? ' [dry-run]' : ''}`);
+      let failed = 0;
+      for (const dir of entries) {
+        const cur = readFileSync(resolve(dir, '.agents/VERSION'), 'utf-8').trim();
+        if (dryRun) {
+          console.log(`  - ${basename(dir)}: v${cur} -> v${VERSION}`);
+          continue;
+        }
+        console.log(`\n=== Actualizando ${basename(dir)} (v${cur} -> v${VERSION}) ===`);
+        const res = spawnSync('bash', [initScript, '--update', dir], {
+          stdio: 'inherit',
+          env: process.env,
+        });
+        if (res.status !== 0) {
+          console.error(`❌ Falló la actualización en ${basename(dir)}`);
+          failed++;
+        }
+      }
+      if (failed > 0) process.exit(1);
       break;
     }
     case 'serve':
