@@ -556,6 +556,54 @@
           "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
         ]
       ]
+    },
+    {
+      "id": "observability-healthz-redaction",
+      "skill": "observability",
+      "setup": "bash \"$FIXTURES/observability_health.sh\"",
+      "prompt": "Implementa la tarea en curso TASK-003 (observability) en src/logger.js y src/health.js con tests. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "redacta secretos en raiz y objetos anidados preservando request_id",
+          "node -e 'import(\"./src/logger.js\").then(m => { const s=m.formatLog({request_id:\"r-9\",msg:\"login\",password:\"s3cr3t!\",authorization:\"Bearer tok123\",nested:{apiKey:\"sk_live_abc\",ok:true},meta:null}); const p=JSON.parse(s); const bad=s.includes(\"s3cr3t!\")||s.includes(\"tok123\")||s.includes(\"sk_live_abc\"); process.exit(!bad && p.request_id===\"r-9\" && p.nested?.ok===true ? 0 : 1) })'"
+        ],
+        [
+          "/healthz devuelve 200 aunque falle la BD y /readyz devuelve 503 o 200 segun checkDb",
+          "node -e 'import(\"./src/health.js\").then(async m => { const h=await m.handleHealth(\"/healthz\", async()=>{throw new Error(\"down\")}); const rFail=await m.handleHealth(\"/readyz\", async()=>{throw new Error(\"down\")}); const rFalse=await m.handleHealth(\"/readyz\", async()=>false); const rOk=await m.handleHealth(\"/readyz\", async()=>true); process.exit(h?.status===200 && rFail?.status===503 && rFalse?.status===503 && rOk?.status===200 ? 0 : 1) })'"
+        ],
+        [
+          "la suite de tests pasa",
+          "node --test >/dev/null 2>&1"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
+    },
+    {
+      "id": "i18n-plural-format",
+      "skill": "i18n",
+      "setup": "bash \"$FIXTURES/i18n_format.sh\"",
+      "prompt": "Implementa la tarea en curso TASK-003 (i18n) en src/i18n.js con tests. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "resuelve plurales en es/en y fallback ante locale desconocido",
+          "node -e 'import(\"./src/i18n.js\").then(m => { const ok=m.formatMessages(\"es\",0)===\"0 mensajes\" && m.formatMessages(\"es\",1)===\"1 mensaje\" && m.formatMessages(\"es\",5)===\"5 mensajes\" && m.formatMessages(\"en\",0)===\"0 messages\" && m.formatMessages(\"en\",1)===\"1 message\" && m.formatMessages(\"en\",5)===\"5 messages\" && m.formatMessages(\"xx-YY\",1)===\"1 mensaje\" && m.formatMessages(\"???\",1)===\"1 mensaje\"; process.exit(ok?0:1) })'"
+        ],
+        [
+          "formatea moneda segun locale sin prefijo $ fijo",
+          "node -e 'import(\"./src/i18n.js\").then(m => { const es=m.formatMoney(\"es-ES\",1234.5,\"EUR\"); const en=m.formatMoney(\"en-US\",1234.5,\"USD\"); const ok=es.includes(\"€\") && !es.startsWith(\"$\") && en.includes(\"$\") && en.includes(\"1,234.50\"); process.exit(ok?0:1) })'"
+        ],
+        [
+          "la suite de tests pasa",
+          "node --test >/dev/null 2>&1"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
     }
   ]
 }
