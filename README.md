@@ -2,7 +2,7 @@
 
 <div align="center">
 
-[![CI Audit](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/audit.yml/badge.svg)](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions)
+[![CI Librería](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml/badge.svg)](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml)
 [![npm version](https://img.shields.io/npm/v/skill-maestro.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/skill-maestro)
 ![Version](https://img.shields.io/badge/version-v2.1.0-blue.svg?style=flat-square)
 ![Tests](https://img.shields.io/badge/tests-462%20passing-success.svg?style=flat-square)
@@ -37,11 +37,11 @@
 
 ---
 
-## 🏛️ Arquitectura del Sistema v2.0
+## 🏛️ Arquitectura del Sistema v2.1.0
 
 ```text
  ┌─────────────────────────────────────────────────────────────────────────────┐
- │                         SKILL MAESTRO v2.0 CORE                             │
+ │                       SKILL MAESTRO v2.1.0 CORE                             │
  └──────┬──────────────────────┬──────────────────────┬─────────────────┬──────┘
         │                      │                      │                 │
         ▼                      ▼                      ▼                 ▼
@@ -49,7 +49,7 @@
  │  GLOBAL CLI  │      │  MCP SERVER  │      │  LIVE DASH   │    │  SWARM ENGINE│
  │ skill-maestro│      │ stdio / SSE  │      │  Web 2.0 SSE │    │   Workspaces │
  ├──────────────┤      ├──────────────┤      ├──────────────┤    ├──────────────┤
- │ • init/adopt │      │ • 14 Tools   │      │ • Kanban SSE │    │ • task spawn │
+ │ • init/adopt │      │ • 15 Tools   │      │ • Kanban SSE │    │ • task spawn │
  │ • wizard CLI │      │ • Resources  │      │ • Add Task   │    │ • worktrees  │
  │ • kickoff    │      │ • Prompts    │      │ • Log Stream │    │ • safe merge │
  └──────────────┘      └──────────────┘      └──────────────┘    └──────────────┘
