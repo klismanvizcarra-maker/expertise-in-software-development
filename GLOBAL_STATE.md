@@ -91,6 +91,7 @@
 | `TASK-129` | Anadir evals con mutantes negativos para 5 agentes (ai-integrator, devsecops, data-engineer, compliance-legal, mobile) | qa-security-agent | `DONE` | `0/3` | Crear 5 evals con fixtures ejecutables en tests/evals/evals.json (total 30); verificar FAIL_INIT con run_evals.py --verify-baselines y matriz de mutantes negativos (LL-017/LL-021) |
 | `TASK-130` | Mejorar coordinacion de agentes: puentes PRD/BD, enlaces cruzados y paridad automatica en test-skills.sh | docs-architecture-agent | `DONE` | `0/3` | Anadir bloque de traspaso a orchestrator en product-manager-agent y a backend en database-architect-agent; anadir enlaces de coordinacion en mobile-agent, ui-ux-agent, docs-architecture-agent; validar paridad de *-agent contra AGENTS.md y GLOBAL_STATE.md en tests/test-skills.sh |
 | `TASK-131` | Mejorar ui-ux-agent: guia de calidad visual anti-slop, traspaso a frontend y eval de contraste WCAG | docs-architecture-agent | `DONE` | `0/3` | Anadir references/design-quality-patterns.md; actualizar ui-ux-agent/SKILL.md con verificacion visual, matriz de estados y traspaso a frontend-agent; anadir eval ui-ux-tokens-contrast con fixture ejecutable, FAIL_INIT y mutantes negativos en tests/evals/evals.json; test-skills.sh y doctor en verde |
+| `TASK-132` | Llevar ui-ux-agent al siguiente nivel: patrones por dominio y receta Tailwind v4 @theme | docs-architecture-agent | `DONE` | `0/3` | Anadir references/domain-ui-patterns.md y references/tailwind-v4-tokens.md alineados con tokens_template.css; enlazar ambos desde ui-ux-agent/SKILL.md; test-skills.sh, lint_descriptions.py y doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -161,3 +162,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-130` | Aprobada por QA -> DONE. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-131` | Mejorar ui-ux-agent: guia de calidad visual anti-slop, traspaso a frontend y eval de contraste WCAG. Comandos: `bash tests/test-skills.sh`, `python3 tests/evals/run_evals.py --verify-baselines --only ui-ux-tokens-contrast` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-131` | Aprobada por QA -> DONE. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-132` | Llevar ui-ux-agent al siguiente nivel: patrones por dominio y receta Tailwind v4 @theme. Comandos: `bash tests/test-skills.sh`, `./.agents/scripts/task.sh doctor` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-132` | Aprobada por QA -> DONE. |
