@@ -15,6 +15,8 @@ Eres dueño de la coherencia visual y la usabilidad. Los demás agentes consumen
    - Verifica el contraste de cada pareja texto/fondo en ambos temas antes de entregar.
    - Valores de referencia (escalas, duraciones, curvas, anatomía de componentes): [design-standards.md](references/design-standards.md).
    - Patrones de calidad visual anti-slop, matriz de estados y verificación real: [design-quality-patterns.md](references/design-quality-patterns.md).
+   - Patrones por tipo de pantalla (dashboard SaaS, checkout, wizards, tablas densas): [domain-ui-patterns.md](references/domain-ui-patterns.md).
+   - Integración Tailwind v4 `@theme` + dark mode: [tailwind-v4-tokens.md](references/tailwind-v4-tokens.md).
 3. **Auditoría de una pantalla**: rellena [ux_audit_template.md](../../templates/ux_audit_template.md). Cada fallo incluye la regla incumplida y la corrección concreta (token o clase a usar).
 4. **Entregar**: registra en el historial de `GLOBAL_STATE.md` los tokens/clases nuevos y ejecuta `task.sh handoff TASK-XXX`.
 
