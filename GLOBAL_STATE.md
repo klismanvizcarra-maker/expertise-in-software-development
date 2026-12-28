@@ -99,6 +99,7 @@
 | `TASK-137` | Anadir plantilla de Playbook de Lanzamiento comercial y enlazarla desde release | docs-architecture-agent | `DONE` | `0/3` | Crear .agents/templates/launch_checklist_template.md (dominio/SSL, backups, Stripe, email SPF/DKIM, alertas, GDPR, rollback) y enlazarla desde .agents/skills/release/SKILL.md; test-skills.sh en verde |
 | `TASK-138` | Anadir task.sh verify-ui (smoke HTML/a11y/headers) y starter templates minimos | devops-cloud-agent | `DONE` | `0/3` | Crear .agents/scripts/verify-ui.py (Python estandar: verifica status HTTP, cabeceras de seguridad, HTML lang, title, alt en img y labels) y comando task.sh verify-ui; anadir .agents/templates/starter/ (docker-compose y .env.example); tests y doctor en verde |
 | `TASK-139` | Anadir comando update-all en bin/skill-maestro.js para actualizar automaticamente todos los proyectos | devops-cloud-agent | `DONE` | `0/3` | Implementar update-all [dir] [--dry-run] en bin/skill-maestro.js que detecta subproyectos con .agents/VERSION (omitiendo PKG_ROOT y carpetas sin marcador) y ejecuta init-project.sh --update en cada uno; probar --dry-run en ~/Desktop/PROYECTOS |
+| `TASK-140` | Redisenar README.md con presentacion moderna y minimalista para GitHub | docs-architecture-agent | `DONE` | `0/3` | Reemplazar ASCII art y bloques redundantes por hero limpio, diagrama Mermaid nativo, quickstart conciso, secciones colapsables y metricas exactas de v2.3.0 (56 skills, 35 evals, 467 tests, update-all, contracts types, verify-ui); doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -185,3 +186,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-138` | Aprobada por QA -> DONE. |
 | `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-139` | Anadir comando update-all en bin/skill-maestro.js para actualizar automaticamente todos los proyectos. Comandos: `node bin/skill-maestro.js update-all /Users/klismanvizcarra/Desktop/PROYECTOS --dry-run` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-139` | Aprobada por QA -> DONE. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-140` | Redisenar README.md con presentacion moderna y minimalista para GitHub. Comandos: `./.agents/scripts/task.sh doctor` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-140` | Aprobada por QA -> DONE. |
