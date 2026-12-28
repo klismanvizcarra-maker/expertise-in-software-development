@@ -1,304 +1,175 @@
-# SKILL MAESTRO
-
 <div align="center">
 
-[![CI Librería](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml/badge.svg)](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml)
-[![npm version](https://img.shields.io/npm/v/skill-maestro.svg?style=flat-square&color=cb3837)](https://www.npmjs.com/package/skill-maestro)
-![Version](https://img.shields.io/badge/version-v2.3.0-blue.svg?style=flat-square)
-![Tests](https://img.shields.io/badge/tests-462%20passing-success.svg?style=flat-square)
-![Skills](https://img.shields.io/badge/skills-56%20expertos-success.svg?style=flat-square)
-![Architecture](https://img.shields.io/badge/governance-multi--agent-purple.svg?style=flat-square)
-![Protocol](https://img.shields.io/badge/protocol-MCP%20v2%20SSE-yellow.svg?style=flat-square)
-![AI Compatibility](https://img.shields.io/badge/AI-Claude%20Code%20%7C%20Antigravity-orange.svg?style=flat-square)
-![Creator](https://img.shields.io/badge/creator-Klisman%20Vizcarra-cyan.svg?style=flat-square)
-![License](https://img.shields.io/badge/license-MIT-green.svg?style=flat-square)
+# SKILL MAESTRO
+
+**Sistema operativo multi-agente para Claude Code y Antigravity.**  
+17 roles especializados · 56 skills · MCP v2 · QA independiente · memoria persistente.
+
+[![CI](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml/badge.svg)](https://github.com/klismanvizcarra-maker/expertise-in-software-development/actions/workflows/library.yml)
+![Version](https://img.shields.io/badge/version-v2.3.0-0f172a?style=flat-square)
+![Tests](https://img.shields.io/badge/tests-467%20passing-10b981?style=flat-square)
+![Skills](https://img.shields.io/badge/skills-56-4f46e5?style=flat-square)
+![License](https://img.shields.io/badge/license-MIT-64748b?style=flat-square)
+
+[Inicio rápido](#inicio-rápido) · [Flujo de trabajo](#flujo-de-trabajo) · [Agentes](#agentes-y-capacidades) · [CLI](#comandos-principales) · [Verificación](#verificación)
 
 </div>
 
-```c
-/**
- * ╔══════════════════════════════════════════════════════════════════════════════╗
- * ║   ███████╗██╗  ██╗██╗██╗     ██╗     ███╗   ███╗ █████╗ ███████╗███████╗     ║
- * ║   ██╔════╝██║ ██╔╝██║██║     ██║     ████╗ ████║██╔══██╗██╔════╝██╔════╝     ║
- * ║   ███████╗█████╔╝ ██║██║     ██║     ██╔████╔██║███████║█████╗  ███████╗     ║
- * ║   ╚════██║██╔═██╗ ██║██║     ██║     ██║╚██╔╝██║██╔══██║██╔══╝  ╚════██║     ║
- * ║   ███████║██║  ██╗██║███████╗███████╗██║ ╚═╝ ██║██║  ██║███████╗███████║     ║
- * ║   ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚═╝     ╚═╝╚═╝  ╚═╝╚══════╝╚══════╝     ║
- * ╠══════════════════════════════════════════════════════════════════════════════╣
- * ║  SYSTEM   : SKILL MAESTRO — Enterprise Multi-Agent Operating System         ║
- * ║  CREATOR  : Klisman Vizcarra                                                ║
- * ║  VERSION  : v2.3.0 Enterprise Edition                                       ║
- * ║  TARGETS  : Claude Code & Google Antigravity IDE                            ║
- * ╚══════════════════════════════════════════════════════════════════════════════╝
- */
-```
+---
 
-> **Sistema operativo multi-agente determinista para Claude Code y Antigravity**. Convierte a los asistentes de IA en un equipo de ingeniería coordinado: 17 roles especializados, 56 skills, servidor MCP v2 nativo (stdio + SSE HTTP), Live Dashboard 2.0 con eventos reactivos en tiempo real, orquestador de enjambres concurrentes en ramas aisladas (`task.sh swarm`), ciclo de vida estricto, veto de QA independiente y memoria persistente que recuerda errores pasados.
+Convierte a tu asistente de IA en un equipo de ingeniería coordinado con **cero código sin tarea**, **revisión independiente con veto**, **contratos compartidos** (`contracts.json`) y un **cerebro persistente** que detecta antipatrones aprendidos antes de que se repitan.
+
+| Pilar | En qué consiste |
+| :--- | :--- |
+| **Gobernanza** | `AGENTS.md` + `GLOBAL_STATE.md` como única fuente de verdad y ramas aisladas por tarea. |
+| **Calidad** | Veto independiente de `qa-security-agent`, escáner de secretos y límite anti-deadlock `3/3`. |
+| **Memoria** | `BRAIN.md` + `lessons_learned.md` con ámbitos por glob, reglas declarativas (`lint_rules.json`) y ranking por reincidencia. |
+| **Ejecución** | Servidor MCP v2 (`stdio` / `SSE`, 15 tools), Live Dashboard, enjambres con `git worktree` y generadores de contratos. |
 
 ---
 
-## 🏛️ Arquitectura del Sistema v2.3.0
+## Inicio rápido
 
-```text
- ┌─────────────────────────────────────────────────────────────────────────────┐
- │                       SKILL MAESTRO v2.3.0 CORE                             │
- └──────┬──────────────────────┬──────────────────────┬─────────────────┬──────┘
-        │                      │                      │                 │
-        ▼                      ▼                      ▼                 ▼
- ┌──────────────┐      ┌──────────────┐      ┌──────────────┐    ┌──────────────┐
- │  GLOBAL CLI  │      │  MCP SERVER  │      │  LIVE DASH   │    │  SWARM ENGINE│
- │ skill-maestro│      │ stdio / SSE  │      │  Web 2.0 SSE │    │   Workspaces │
- ├──────────────┤      ├──────────────┤      ├──────────────┤    ├──────────────┤
- │ • init/adopt │      │ • 15 Tools   │      │ • Kanban SSE │    │ • task spawn │
- │ • wizard CLI │      │ • Resources  │      │ • Add Task   │    │ • worktrees  │
- │ • kickoff    │      │ • Prompts    │      │ • Log Stream │    │ • safe merge │
- └──────────────┘      └──────────────┘      └──────────────┘    └──────────────┘
-        │                      │                      │                 │
-        └──────────────────────┼──────────────────────┼─────────────────┘
-                               ▼
-        ┌──────────────────────────────────────────────┐
-        │        GOBERNANZA & MEMORIA DETERMINISTA      │
-        ├──────────────────────────────────────────────┤
-        │ • AGENTS.md        : Leyes inviolables y veto│
-        │ • GLOBAL_STATE.md  : SSOT y tablero Kanban   │
-        │ • BRAIN.md         : Lecciones activas (LL)  │
-        │ • contracts.json   : Contratos inter-agente  │
-        └──────────────────────────────────────────────┘
-```
-
----
-
-## 🚀 Cómo Cargar en tu Proyecto (Quickstart)
-
-> [!TIP]
-> Puedes usar **`npx skill-maestro`** directamente (sin clonar el repositorio) o usar los scripts locales de `bash`. Compatible con macOS, Linux y Windows (WSL 2).
-
-### ⚡ Opción 1: Ejecución Directa con NPX (Recomendada)
+Compatible con **macOS**, **Linux** y **Windows (WSL 2)**.
 
 ```bash
-# 1. Inicializar con el Asistente Interactivo (te guía paso a paso):
+# Inicializar un proyecto nuevo (asistente interactivo)
 npx skill-maestro init
 
-# O con parámetros directos para scripts o CI:
-npx skill-maestro init "Mi Proyecto" ./mi-nuevo-proyecto --stack nextjs --lang es --ci
+# O con parámetros directos
+npx skill-maestro init "Mi App" ./mi-app --stack nextjs --lang es --ci
 
-# 2. Adoptar un repositorio existente (Brownfield sin tocar tu código):
-npx skill-maestro adopt ./mi-repositorio-existente
+# Adoptar un repositorio existente sin reescribir código
+npx skill-maestro adopt ./mi-repo
 
-# 3. Diagnóstico pre-vuelo del entorno local (Node, Python, Git, Docker, puertos):
-npx skill-maestro kickoff
-
-# 4. Iniciar Live Dashboard 2.0 interactivo con sincronización reactiva SSE:
-npx skill-maestro serve --port 4200
-
-# 5. Arrancar el servidor MCP v2 (Model Context Protocol con stdio o SSE):
-npx skill-maestro mcp --port 4201
+# Actualizar todos los proyectos de una carpeta a la última versión
+npx skill-maestro update-all ~/Desktop/PROYECTOS
 ```
 
-### 📦 Opción 2: Desde el Repositorio Clonado
+Otras utilidades directas:
 
 ```bash
-# 1. Clona el repositorio
-git clone https://github.com/klismanvizcarra-maker/expertise-in-software-development.git skill-maestro
-
-# 2. Inicializa tu proyecto nuevo o adopta uno existente
-./skill-maestro/.agents/scripts/init-project.sh "Mi Proyecto" ./mi-nuevo-proyecto --stack nextjs --copy
-
-# 3. Entra a tu proyecto e instala los hooks de protección
-cd ./mi-nuevo-proyecto && ./.agents/scripts/install-hooks.sh
-
-# 4. Abre tu asistente de IA (Claude Code o Antigravity IDE) y ejecuta:
-/iniciar-proyecto
+npx skill-maestro kickoff              # Diagnóstico pre-vuelo del entorno
+npx skill-maestro serve --port 4200    # Live Dashboard interactivo (SSE)
+npx skill-maestro mcp --port 4201      # Servidor MCP v2 (stdio o SSE)
 ```
 
 ---
 
-```typescript
-import type { GovernanceFramework, AutonomousAgentSuite } from "@skill-maestro/core";
+## Flujo de trabajo
 
-export const FrameworkConfig: GovernanceFramework = {
-  name: "SKILL MAESTRO",
-  version: "2.1.0",
-  creator: "Klisman Vizcarra",
-  architecture: "Deterministic Multi-Agent Governance & Continuous Learning",
-  
-  // Catálogo completo de capacidades
-  roster: {
-    totalSkills: 56,
-    specializedRoles: 17,  // Orchestrator, Backend, Frontend, QA, Database, DevSecOps...
-    workflowSkills: 19,    // /iniciar-proyecto, /crear-plan, /nueva-tarea, /qa-review...
-    stackSpecialists: 8,   // Angular+Express, Next.js, FastAPI, Nuxt, Vite, NestJS...
-    technicalSkills: 12,   // FinOps, Payments, SEO, Resilience, A11y, Security...
-  },
-
-  // Leyes inviolables del sistema multi-agente
-  rules: {
-    zeroCodeWithoutTask: true,         // Bloqueo estricto de edición sin tarea activa
-    independentQaVeto: true,           // Poder de veto independiente (cero auto-aprobación)
-    antiDeadlockLimit: 3,              // Máximo 3 rechazos -> escalamiento a humano
-    mandatoryLearning: true,           // Lecciones aprendidas obligatorias ante defectos
-    activeBrainLinting: true,          // Auditoría estricta de antipatrones en el código
-    concurrentSwarmIsolation: true,    // Aislamiento de agentes en git worktrees dedicados
-  }
-};
+```mermaid
+flowchart LR
+    U[Requerimiento] --> O[orchestrator-agent]
+    O -->|add| T[TODO]
+    T -->|start| P[IN_PROGRESS]
+    P -->|handoff| Q[IN_REVIEW_QA]
+    Q -->|close| D[DONE]
+    D -->|merge --no-ff| M[main]
+    Q -.->|reject n/3| P
+    Q -.->|3/3| B[BLOCKED → Humano]
 ```
+
+- Cada tarea se trabaja en su propia rama (`feature/`, `fix/` o `refactor/`).
+- El autor **nunca** se auto-aprueba: QA ejecuta pruebas y revisión en contexto limpio.
+- Los errores y rechazos de QA obligan a registrar una lección aprendida (`LL-XXX`) antes de cerrar.
 
 ---
 
-## ⚡ Flujo de Vida de una Tarea (State Machine)
+## Agentes y capacidades
 
-```text
-  [ USER / PRODUCT REQ ]
-             │
-             ▼
-     orchestrator-agent  ──(task.sh add)──► [ TODO ]
-             │                                   │
-             ▼                                   ▼
-      specialist-agent   ──(task.sh start)─► [ IN_PROGRESS ]
-      (+ stack & tech)                           │
-             │                                   │
-             ▼                                   ▼
-         /handoff        ──(task.sh handoff)► [ IN_REVIEW_QA ]
-             │                                   │
-             ▼                                   ▼
-     qa-security-agent   ──[ Verificación Independiente en Limpio ]
-             │
-             ├──► RECHAZO (n/3) ──(task.sh reject)──► [ IN_PROGRESS ]
-             │                                              │
-             │                                       (al 3.º rechazo)
-             │                                              ▼
-             │                                         [ BLOCKED ] ──► ESCALAMIENTO AL HUMANO
-             │
-             └──► APROBADO ──────(task.sh close)───► [ DONE ]
-                                                        │
-                                                        ▼
-                                              git merge --no-ff main
-```
+- **17 agentes especialistas** (todos con `references/` y evals verificadas)
+- **8 stacks** con paridad completa (`angular-express`, `nextjs`, `fastapi-postgres`, `fastapi-mongodb`, `nuxt`, `react-vite`, `nestjs`, `react-native-expo`)
+- **19 skills de flujo** (`/iniciar-proyecto`, `/crear-plan`, `/nueva-tarea`, `/bugfix`, `/hotfix`, `/handoff`, `/qa-review`, `/release`, …)
+- **12 skills técnicas** (`security-hardening`, `observability`, `payments-stripe`, `seo-web`, `web-performance`, `accessibility-testing`, `resilience-engineering`, `testing-strategy`, `e2e-testing`, `async-jobs`, `i18n`, `finops-cost-optimization`)
 
----
+<details>
+<summary><strong>Ver los 17 agentes especialistas</strong></summary>
 
-## 🧩 Anatomía del Ecosistema
+| Agente | Rol |
+| :--- | :--- |
+| `orchestrator-agent` | Coordinación global, tablero Kanban, dependencias y escalamiento `3/3` |
+| `product-manager-agent` | PRDs, historias Gherkin y tareas sugeridas |
+| `research-agent` | Benchmark de apps/proveedores (`quick`/`full`), fuentes `A/B/C` e input para PRD |
+| `backend-agent` | APIs REST/GraphQL, servicios, DTOs, auth y contratos |
+| `frontend-agent` | Pantallas web, formularios, estado y estados de carga/vacío/error |
+| `mobile-agent` | React Native/Expo, Flutter, Capacitor, navegación, offline y tiendas |
+| `database-architect-agent` | Modelado, migraciones reversibles, índices y `EXPLAIN` |
+| `domain-logic-agent` | Reglas puras DDD, cálculos críticos y máquinas de estado |
+| `ui-ux-agent` | Tokens CSS claro/oscuro, patrones anti-slop, Tailwind v4 `@theme` y contraste WCAG |
+| `qa-security-agent` | Verificación independiente, OWASP Top 10 y poder de veto |
+| `user-testing-agent` | UAT exploratorio en navegador real (escritorio y móvil) |
+| `devops-cloud-agent` | Docker multi-etapa, CI/CD, despliegues y rollback |
+| `devsecops-agent` | SAST, SCA/CVEs, SBOM y firma de artefactos |
+| `ai-integrator-agent` | LLMs, salidas estructuradas, RAG y defensa ante *prompt injection* |
+| `data-engineer-agent` | Pipelines ETL/ELT idempotentes, medallion y dbt |
+| `compliance-legal-agent` | Licencias OSS, GDPR/CCPA/HIPAA y anonimización de PII |
+| `docs-architecture-agent` | README, diagramas Mermaid, OpenAPI, ADRs y CHANGELOG SemVer |
 
-```json
-{
-  "governance": {
-    "AGENTS.md": "Reglas de oro, matriz de propiedad de código y protocolos de veto",
-    "GLOBAL_STATE.md": "Fuente única de verdad: fases, tablero Kanban y contratos activos",
-    "BRAIN.md": "Memoria persistente: lecciones (LL-XXX), deuda técnica (TD-XXX) y preferencias",
-    "contracts.json": "Contratos API formalizados entre especialistas frontend/backend"
-  },
-  "cli": {
-    "skill-maestro": "CLI global multiplataforma: init, adopt, kickoff, serve, swarm, mcp, doctor",
-    "task.sh": "Comandos deterministas: add, start, hold, approve, handoff, reject, close, swarm..."
-  },
-  "mcp": {
-    "version": "2.0.0",
-    "transports": ["stdio", "sse-http"],
-    "resources": ["maestro://state", "maestro://brain", "maestro://contracts", "maestro://preferences"],
-    "prompts": ["start_task", "handoff_task", "qa_review"]
-  },
-  "skills": {
-    "roles": 17,
-    "workflows": 19,
-    "stacks": 8,
-    "technical": 12
-  }
-}
-```
-
-### Roles Especializados (17 Agentes)
-| Especialista | Responsabilidad Primaria | Límites y Zonas Prohibidas |
-| :--- | :--- | :--- |
-| `orchestrator-agent` | Coordinación global, tablero Kanban, dependencias | Lógica directa de código de producción |
-| `product-manager-agent` | Especificaciones PRD, user stories Gherkin | Código productivo en `src/`, `server/` |
-| `research-agent` | Análisis competitivo y benchmarks técnicos | Tareas `TASK-XXX`, código o PRDs |
-| `backend-agent` | Controladores, servicios, DTOs, APIs REST/GraphQL | Componentes visuales UI o estilos CSS |
-| `frontend-agent` | Vistas SPA/SSR, componentes reactivos, estado | Modelos de BD o queries SQL de servidor |
-| `mobile-agent` | React Native, Expo, Flutter, apps nativas | Endpoints de backend o migraciones de BD |
-| `database-architect-agent`| Modelado de datos, migraciones reversibles, índices | Endpoints de transporte HTTP |
-| `qa-security-agent` | Verificación de criterios, auditorías OWASP, veto | Código productivo sin revisión previa |
-| `user-testing-agent` | UAT exploratorio y validación en navegador real | Modificación directa de código fuente |
-| `devops-cloud-agent` | Dockerfile, CI/CD, infraestructura, despliegue | Reglas de negocio puras |
-| `devsecops-agent` | SAST, SCA, escaneo de CVEs, firmas Cosign | Lógica funcional de la aplicación |
-| `domain-logic-agent` | DDD, cálculos matemáticos puros, estados críticos | Infraestructura o detalles HTTP |
-| `ai-integrator-agent` | Integración de LLMs, embeddings, RAG, tool calling | Esquemas de base de datos no vectoriales |
-| `data-engineer-agent` | Pipelines ETL/ELT, dbt, warehouses analíticos | Endpoints transaccionales de servidor |
-| `ui-ux-agent` | Tokens de diseño, tipografía, paletas, accesibilidad visual | Controladores de backend |
-| `compliance-legal-agent` | Licencias Open Source, privacidad GDPR/HIPAA | Código funcional sin consulta previa |
-| `docs-architecture-agent`| Diagramas Mermaid, OpenAPI, ADRs, documentación | Lógica de negocio en código productivo |
+</details>
 
 ---
 
-## 🛠️ CLI de Control de Tareas (`task.sh`)
+## Comandos principales
+
+<details>
+<summary><strong>Referencia rápida de <code>task.sh</code> y CLI global</strong></summary>
 
 ```bash
-# Tablero y Diagnóstico
-./.agents/scripts/task.sh list                     # Ver estado del tablero Kanban
-./.agents/scripts/task.sh metrics                  # Reporte de progreso y salud de QA
-./.agents/scripts/task.sh doctor                   # Diagnóstico integral en 5 fases (exit 0/1)
-./.agents/scripts/task.sh doctor --kickoff         # Chequeo pre-vuelo de herramientas y puertos
-./.agents/scripts/task.sh serve --port 4200        # Live Dashboard 2.0 interactivo con SSE
+# Tablero y diagnóstico
+./.agents/scripts/task.sh list
+./.agents/scripts/task.sh doctor
+./.agents/scripts/task.sh serve --port 4200
 
-# Ciclo de Vida
-./.agents/scripts/task.sh add "<desc>" "<agente>" "<criterios>"  # Crear tarea (TODO)
-./.agents/scripts/task.sh start TASK-XXX           # Iniciar tarea y crear rama git
-./.agents/scripts/task.sh handoff TASK-XXX         # Entregar a revisión independiente de QA
-./.agents/scripts/task.sh reject TASK-XXX "<motivo>" # Rechazar entrega (+1 iteración hasta 3/3)
-./.agents/scripts/task.sh close TASK-XXX           # Aprobar y cerrar (DONE) con lección requerida
+# Ciclo de vida
+./.agents/scripts/task.sh add "<desc>" "<agente>" "<criterios>"
+./.agents/scripts/task.sh start TASK-XXX
+./.agents/scripts/task.sh handoff TASK-XXX
+./.agents/scripts/task.sh reject TASK-XXX "<motivo>"
+./.agents/scripts/task.sh close TASK-XXX
 
-# Enjambres Concurrentes (Swarm)
-./.agents/scripts/task.sh swarm status             # Inspeccionar agentes y ramas activas
-./.agents/scripts/task.sh swarm spawn TASK-XXX     # Crear workspace aislado en git worktree
-./.agents/scripts/task.sh swarm run TASK-1 TASK-2  # Despacho en paralelo con límite de concurrencia
-./.agents/scripts/task.sh swarm merge TASK-XXX     # Fusión segura --no-ff a main y poda
+# Contratos y verificación de apps
+./.agents/scripts/task.sh contracts validate
+./.agents/scripts/task.sh contracts mock --port 4390
+./.agents/scripts/task.sh contracts export openapi
+./.agents/scripts/task.sh contracts types --output src/api/types.ts
+./.agents/scripts/task.sh verify-ui --url http://127.0.0.1:3000
 
-# Contratos de Integración y Simulación
-./.agents/scripts/task.sh contracts validate       # Validar integridad de contracts.json
-./.agents/scripts/task.sh contracts mock --port 4390 # Servidor HTTP de mocks dinámico desde contratos
-./.agents/scripts/task.sh contracts export openapi # Exportador a especificación estándar OpenAPI 3.1
+# Enjambre paralelo y utilidades
+./.agents/scripts/task.sh swarm status
+./.agents/scripts/task.sh swarm run TASK-001 TASK-002 --parallel 2
+./.agents/scripts/task.sh seed --count 10 --format json
+./.agents/scripts/task.sh stress --url http://127.0.0.1:4200/api/status -c 5 -n 50
+./.agents/scripts/task.sh audit report --format html
 
-# Simulación de Carga y Reportes Ejecutivos
-./.agents/scripts/task.sh stress --url http://127.0.0.1:4200/api/status -c 5 -n 50 # Simulador de resiliencia (p50/p95/p99)
-./.agents/scripts/task.sh audit report --format html # Reporte ejecutivo de cumplimiento y gobernanza
-
-# Datos Sintéticos y Auto-Sanación de CI
-./.agents/scripts/task.sh seed --count 10 --format json # Generar datos sintéticos realistas
-./.agents/scripts/auto-heal-ci.sh                  # Diagnóstico y auto-sanación de fallos de CI
-
-# Cerebro y Memoria Persistente
-./.agents/scripts/task.sh brain for TASK-XXX       # Consultar lecciones relevantes para la tarea
-./.agents/scripts/task.sh brain hotspots           # Mapa de rutas de alto riesgo por lecciones
-./.agents/scripts/task.sh brain lint               # Audita activamente antipatrones en el código
-./.agents/scripts/task.sh brain fix                # Auto-cura determinista de antipatrones aprendidos
-./.agents/scripts/task.sh prefer "<cat>" "<regla>" # Registrar preferencia vinculante para agentes
+# Cerebro y memoria persistente
+./.agents/scripts/task.sh brain for TASK-XXX
+./.agents/scripts/task.sh brain search <término>
+./.agents/scripts/task.sh brain hotspots
+./.agents/scripts/task.sh brain lint
+./.agents/scripts/task.sh brain fix
 ```
+
+</details>
 
 ---
 
-## 🧪 Batería de Pruebas y Validación Continua
-
-El ecosistema se somete a una suite rigurosa de **462 pruebas deterministas**:
+## Verificación
 
 ```bash
-# 1. Validación de scripts, hooks, servidor MCP v2 y Live Dashboard
-LC_ALL=C bash tests/test-scripts.sh
-node tests/test-mcp.mjs
-
-# 2. Simulación del ciclo completo de vida y reglas de veto
-bash tests/test-flow.sh
-
-# 3. Integridad y presupuesto de tokens de las 56 skills
-bash tests/test-skills.sh
-python3 tests/triggers/lint_descriptions.py
-
-# 4. Verificación de líneas base deterministas para evals
+./.agents/scripts/task.sh doctor                  # 5/5: estado, cerebro, lint, secretos, skills
+LC_ALL=C bash tests/test-scripts.sh               # 467 tests de scripts y hooks
+bash tests/test-flow.sh                           # Ciclo completo de vida y veto QA
+node tests/test-mcp.mjs                           # Servidor MCP v2 (stdio + SSE)
+python3 tests/triggers/lint_descriptions.py       # Presupuesto 11,391 / 15,000 chars
 python3 tests/evals/run_evals.py --verify-baselines
+python3 tests/evals/verify_mutants.py             # Matriz de mutantes negativos (LL-017)
 ```
 
 ---
 
-## 👨‍💻 Autoría y Créditos
+<div align="center">
 
-- **Creador y Arquitecto**: **Klisman Vizcarra**
-- **Repositorio Oficial**: [expertise-in-software-development](https://github.com/klismanvizcarra-maker/expertise-in-software-development)
-- **Licencia**: MIT License — Diseñado para ingeniería de software enterprise asistida por IA.
+Creado por **Klisman Vizcarra** · [MIT License](https://github.com/klismanvizcarra-maker/expertise-in-software-development) · [CHANGELOG](CHANGELOG.md) · [QUICKSTART](QUICKSTART.md)
+
+</div>
