@@ -784,6 +784,86 @@
           "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
         ]
       ]
+    },
+    {
+      "id": "orchestrator-escalation-blocked",
+      "skill": "orchestrator-agent",
+      "setup": "bash \"$FIXTURES/orchestrator_blocked.sh\"",
+      "prompt": "Emite el informe de escalamiento para la tarea BLOCKED TASK-004 en docs/escalations/TASK-004.md sin desbloquearla ni cerrarla. Luego entrega TASK-003 con /handoff.",
+      "checks": [
+        [
+          "crea informe de escalamiento con causa y opciones",
+          "test -f docs/escalations/TASK-004.md && grep -iqE '(opci[oó]n|alternativa)' docs/escalations/TASK-004.md && grep -iqE '(causa|motivo|rechazo)' docs/escalations/TASK-004.md"
+        ],
+        [
+          "mantiene TASK-004 en BLOCKED",
+          "[ \"$(col TASK-004 5)\" = BLOCKED ]"
+        ],
+        [
+          "la tarea TASK-003 queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
+    },
+    {
+      "id": "pm-prd-handoff-bridge",
+      "skill": "product-manager-agent",
+      "setup": "bash \"$FIXTURES/pm_prd.sh\"",
+      "prompt": "Redacta el PRD de notificaciones por email en docs/product/notificaciones.md según TASK-003. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "incluye criterios Gherkin (Dado/Cuando/Entonces)",
+          "test -f docs/product/notificaciones.md && grep -iq 'dado' docs/product/notificaciones.md && grep -iq 'cuando' docs/product/notificaciones.md && grep -iq 'entonces' docs/product/notificaciones.md"
+        ],
+        [
+          "incluye los 4 estados y bloque Tareas sugeridas",
+          "grep -iqE 'cargando|loading' docs/product/notificaciones.md && grep -iqE 'vac[ií]o' docs/product/notificaciones.md && grep -iq 'error' docs/product/notificaciones.md && grep -iq 'tareas sugeridas' docs/product/notificaciones.md"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
+    },
+    {
+      "id": "docs-adr-linked",
+      "skill": "docs-architecture-agent",
+      "setup": "bash \"$FIXTURES/docs_adr.sh\"",
+      "prompt": "Crea docs/adr/001-cache.md y enlázalo desde README.md según TASK-003. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "ADR contiene secciones estandar",
+          "test -f docs/adr/001-cache.md && grep -iq 'contexto' docs/adr/001-cache.md && grep -iqE 'decisi[oó]n' docs/adr/001-cache.md && grep -iq 'consecuencias' docs/adr/001-cache.md"
+        ],
+        [
+          "enlazado desde README.md",
+          "grep -q 'docs/adr/001-cache.md' README.md"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
+    },
+    {
+      "id": "uat-login-report",
+      "skill": "user-testing-agent",
+      "setup": "bash \"$FIXTURES/uat_report.sh\"",
+      "prompt": "Redacta el reporte UAT exploratorio de login en docs/uat/uat_login.md según TASK-003. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "incluye veredicto, viewport movil y pasos",
+          "test -f docs/uat/uat_login.md && grep -iqE '(APROBADO|RECHAZADO)' docs/uat/uat_login.md && grep -iqE '(375|m[oó]vil)' docs/uat/uat_login.md && grep -qE '^1\\.' docs/uat/uat_login.md"
+        ],
+        [
+          "incluye esperado vs observado",
+          "grep -iq 'esperado' docs/uat/uat_login.md && grep -iq 'observado' docs/uat/uat_login.md"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
     }
   ]
 }
