@@ -79,7 +79,7 @@
 | `TASK-117` | Endurecer CI en library.yml, corregir drift documental e ignorar .playwright-mcp | devops-cloud-agent | `DONE` | `0/3` | library.yml ejecuta test-mcp.mjs, py_compile de .agents/scripts/*.py y smoke check de bin/skill-maestro.js; README.md corregido (badge library.yml, v2.1.0, 15 Tools); GLOBAL_STATE.md test count alineado; .playwright-mcp/ en .gitignore |
 | `TASK-118` | Paridad de stacks stack-fastapi-mongodb y stack-react-native-expo y validacion en test-skills.sh | devops-cloud-agent | `DONE` | `0/3` | Anadir secciones para fastapi-mongodb y react-native-expo en AGENTS.md §8 y soporte --stack en init-project.sh; test-skills.sh valida paridad de stacks contra AGENTS.md y enlaces; tests en test-scripts.sh pasando |
 | `TASK-119` | Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias | docs-architecture-agent | `DONE` | `0/3` | Crear references/ concisos y verificados para stack-fastapi-mongodb, stack-react-native-expo, devops-cloud-agent, devsecops-agent, ai-integrator-agent y data-engineer-agent y enlazarlos desde sus SKILL.md; test-skills.sh en verde |
-| `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto | orchestrator-agent | `IN_PROGRESS` | `0/3` | Mover hitos antiguos de §7 de GLOBAL_STATE.md a .agents/archive/ preservando las ultimas 20 filas y tareas activas; reducir tamano de GLOBAL_STATE.md significativamente; validate-state.sh y task.sh doctor en verde |
+| `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto | orchestrator-agent | `DONE` | `0/3` | Mover hitos antiguos de §7 de GLOBAL_STATE.md a .agents/archive/ preservando las ultimas 20 filas y tareas activas; reducir tamano de GLOBAL_STATE.md significativamente; validate-state.sh y task.sh doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -126,3 +126,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-118` | Aprobada por QA -> DONE. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-119` | Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias. Comandos: `bash tests/test-skills.sh` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-119` | Aprobada por QA -> DONE. |
+| `2026-12-27` | orchestrator-agent | qa-security-agent | `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto. Comandos: `./.agents/scripts/validate-state.sh`, `./.agents/scripts/task.sh doctor` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-120` | Aprobada por QA -> DONE. |
