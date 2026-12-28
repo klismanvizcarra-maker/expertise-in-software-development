@@ -1,6 +1,6 @@
 ---
 name: estado
-description: Resumen de solo lectura del proyecto - progreso, tareas por estado, BLOCKED, tareas en QA, deuda alta y siguiente paso. Usar cuando preguntan cómo va el proyecto, qué falta o qué sigue, o al retomar el trabajo en una sesión nueva.
+description: Resumen de solo lectura del proyecto: progreso, tareas por estado, BLOCKED, QA, deuda alta y siguiente paso. Usar al preguntar cómo va el proyecto o retomar sesión.
 ---
 
 # /estado — Resumen del Proyecto

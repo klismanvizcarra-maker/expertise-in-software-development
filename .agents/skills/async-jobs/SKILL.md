@@ -1,6 +1,6 @@
 ---
 name: async-jobs
-description: Trabajo asíncrono fiable fuera de la petición HTTP - colas y workers, outbox, consumidores idempotentes, reintentos con DLQ, subidas pre-firmadas y emails transaccionales. Usar para tareas en segundo plano. No usar para webhooks de cobro (payments-stripe).
+description: Trabajo asíncrono fuera del HTTP: colas, workers, outbox, idempotencia, reintentos con DLQ, subidas pre-firmadas y emails. Usar para tareas en segundo plano. No usar para webhooks Stripe (payments-stripe).
 ---
 
 # Trabajos Asíncronos, Subidas y Emails (Async Jobs)

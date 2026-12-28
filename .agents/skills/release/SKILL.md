@@ -1,6 +1,6 @@
 ---
 name: release
-description: Publica una versión - tareas DONE, batería completa, CHANGELOG y SemVer, tag, despliegue con confirmación, prueba de humo y rollback documentado. Usar para sacar una versión o desplegar a producción. No usar para cerrar una fase sin publicar (cerrar-fase).
+description: Publica versión: tareas DONE, batería completa, CHANGELOG SemVer, tag, despliegue confirmado, smoke test y rollback. Usar para sacar versión o desplegar. No usar para cerrar fase (cerrar-fase).
 ---
 
 # /release — Publicación de una Versión

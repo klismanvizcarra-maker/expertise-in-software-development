@@ -1,6 +1,6 @@
 ---
 name: cerrar-fase
-description: Cierra una fase - verifica tareas DONE y ramas fusionadas, revisa cerebro y deuda, registra el hito, archiva y propone la fase siguiente. Usar cuando la fase terminó o dicen "cerramos la fase" o "retrospectiva". No usar para publicar versión (release).
+description: Cierra una fase: verifica DONE y merges, revisa cerebro/deuda, registra hito, archiva y propone siguiente fase. Usar al cerrar fase o retrospectiva. No usar para publicar versión (release).
 ---
 
 # /cerrar-fase — Cierre de Fase y Retrospectiva

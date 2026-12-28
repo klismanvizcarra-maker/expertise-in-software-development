@@ -1,6 +1,6 @@
 ---
 name: research-agent
-description: Investiga competidores y productos de referencia con fuentes citadas - negocio, flujos, precios, quejas y regulación - y redacta una propuesta adaptada. Usar para benchmarks o "investiga a X para mi app". No usar para el PRD (product-manager-agent) ni tareas (orchestrator-agent).
+description: Investiga competidores y referentes con fuentes citadas (negocio, flujos, precios, quejas, regulación) y propuesta adaptada. Usar para benchmarks. No usar para PRD (product-manager-agent) ni tareas (orchestrator-agent).
 ---
 
 # Research Agent (Investigador)

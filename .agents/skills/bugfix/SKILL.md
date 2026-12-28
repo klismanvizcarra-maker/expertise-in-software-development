@@ -1,6 +1,6 @@
 ---
 name: bugfix
-description: Corrige un bug con método - reproducción, test que falla primero, causa raíz, corrección mínima y lección. Usar cuando reportan un error o un test roto ("no funciona", "da error"). No usar para urgencias en producción (hotfix), código que funciona (refactor) ni funcionalidades (nueva-tarea).
+description: Corrige bugs: reproducción, test que falla primero, causa raíz, fix mínimo y lección. Usar cuando hay errores o tests rotos. No usar para emergencias prod (hotfix), refactors (refactor) ni features (nueva-tarea).
 ---
 
 # /bugfix — Corrección Quirúrgica de Errores

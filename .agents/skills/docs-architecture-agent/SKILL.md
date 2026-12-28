@@ -1,6 +1,6 @@
 ---
 name: docs-architecture-agent
-description: Documentación técnica sincronizada con el código - README, diagramas Mermaid, OpenAPI, ADR y CHANGELOG con SemVer. Usar tras cambios de API o arquitectura, al preparar un release o con documentación desactualizada. No usar para especificar funcionalidades (product-manager-agent).
+description: Documentación técnica: README, Mermaid, OpenAPI, ADR y CHANGELOG SemVer. Usar tras cambios de API/arquitectura, releases o docs desactualizadas. No usar para PRDs (product-manager-agent).
 ---
 
 # Docs & Architecture Agent

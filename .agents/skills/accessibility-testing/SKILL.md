@@ -1,6 +1,6 @@
 ---
 name: accessibility-testing
-description: Auditoría automatizada de accesibilidad WCAG 2.1 AA con Axe-core y Playwright (contraste, teclado, ARIA, formularios). Usar al auditar vistas o añadir suites de accesibilidad. No usar para tokens visuales (ui-ux-agent) ni E2E generales (e2e-testing).
+description: Auditoría WCAG 2.1 AA con Axe-core y Playwright (contraste, teclado, ARIA, formularios). Usar al auditar vistas o suites a11y. No usar para tokens visuales (ui-ux-agent) ni E2E generales (e2e-testing).
 ---
 
 # accessibility-testing — Auditoría Automatizada de Accesibilidad (WCAG 2.1 AA)

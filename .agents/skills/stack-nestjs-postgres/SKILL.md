@@ -1,6 +1,6 @@
 ---
 name: stack-nestjs-postgres
-description: Stack de API NestJS en TypeScript con Prisma o TypeORM - módulos, DTO con class-validator, Guards, Swagger y filtros globales. Usar cuando el proyecto sea una API NestJS.
+description: API NestJS + TypeScript con Prisma o TypeORM: módulos, DTO class-validator, Guards, Swagger y filtros. Usar cuando el proyecto sea NestJS.
 ---
 
 # Stack: NestJS + TypeScript + PostgreSQL

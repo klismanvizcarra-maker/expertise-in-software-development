@@ -1,6 +1,6 @@
 ---
 name: stack-react-native-expo
-description: Stack móvil React Native con Expo SDK 52+, Expo Router, MMKV/SQLite y TanStack Query - safe areas, hardware nativo y compilación. Usar cuando el proyecto sea una app iOS/Android con Expo, junto con mobile-agent.
+description: Móvil React Native + Expo SDK 52+, Expo Router, MMKV/SQLite y TanStack Query. Usar cuando sea app iOS/Android Expo con mobile-agent.
 ---
 
 # Stack: React Native + Expo (New Architecture) + Expo Router + TypeScript

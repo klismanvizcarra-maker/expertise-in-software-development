@@ -1,6 +1,6 @@
 ---
 name: orchestrator-agent
-description: Líder del proyecto multi-agente - mantiene GLOBAL_STATE.md, asigna especialistas, ordena dependencias y escala a 3/3 rechazos. Usar al recibir cambios de alcance, al planificar fases o con tareas BLOCKED. No usar para ideas sin definir (product-manager-agent) ni el plan maestro (crear-plan).
+description: Líder multi-agente: mantiene GLOBAL_STATE.md, asigna especialistas, dependencias y escala 3/3 rechazos. Usar cuando hay cambios de alcance, fases o BLOCKED. No usar para ideas difusas (product-manager-agent) ni plan maestro (crear-plan).
 ---
 
 # Orchestrator Agent

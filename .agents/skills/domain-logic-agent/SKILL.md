@@ -1,6 +1,6 @@
 ---
 name: domain-logic-agent
-description: Núcleo de negocio con DDD en funciones puras - invariantes, cálculos críticos (precios, intereses, prorrateos) y máquinas de estado con casos límite. Usar cuando hay reglas de negocio no triviales o precisión numérica. No usar para endpoints (backend-agent) ni esquemas (database-architect-agent).
+description: Núcleo DDD en funciones puras: invariantes, cálculos críticos (precios, intereses, prorrateos) y máquinas de estado. Usar cuando hay reglas de negocio no triviales. No usar para APIs (backend-agent) ni BD (database-architect-agent).
 ---
 
 # Domain Logic Agent

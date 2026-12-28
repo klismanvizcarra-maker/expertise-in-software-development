@@ -1,6 +1,6 @@
 ---
 name: stack-fastapi-mongodb
-description: Stack de API Python con FastAPI sobre MongoDB usando Motor y Beanie - lifespan, documentos, índices y pytest-asyncio. Usar cuando el proyecto sea una API Python con MongoDB. No usar con SQL (stack-fastapi-postgres).
+description: API Python FastAPI + MongoDB (Motor/Beanie): lifespan, documentos, índices y pytest-asyncio. Usar cuando el proyecto use FastAPI con MongoDB. No usar con SQL (stack-fastapi-postgres).
 ---
 
 # Stack: FastAPI + MongoDB (Motor / Beanie) + Pydantic v2

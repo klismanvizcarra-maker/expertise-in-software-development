@@ -1,6 +1,6 @@
 ---
 name: backend-agent
-description: Implementa la capa de servidor - endpoints REST/GraphQL, servicios, validación, JWT/OAuth/RBAC, errores, idempotencia, rate limiting y contratos DTO. Usar al crear o depurar endpoints. No usar para migraciones (database-architect-agent) ni reglas de negocio (domain-logic-agent).
+description: Capa de servidor: endpoints REST/GraphQL, servicios, validación, JWT/OAuth/RBAC, errores, idempotencia, rate limiting y DTOs. Usar al crear/depurar APIs. No usar para migraciones (database-architect-agent) ni reglas puras (domain-logic-agent).
 ---
 
 # Backend Agent

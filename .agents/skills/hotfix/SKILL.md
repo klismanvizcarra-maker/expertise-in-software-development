@@ -1,6 +1,6 @@
 ---
 name: hotfix
-description: Parche de emergencia sobre producción - rama hotfix/ desde el último tag, cambio mínimo, verificación estricta, fusión --no-ff, lección y post-mortem. Usar cuando un fallo crítico en producción no puede esperar. No usar para bugs de desarrollo (bugfix) ni coordinar una caída (incidente).
+description: Parche urgente sobre prod: rama hotfix/ desde último tag, cambio mínimo, verificación estricta, merge --no-ff, lección y post-mortem. Usar cuando hay fallos críticos. No usar para bugs dev (bugfix) ni caídas (incidente).
 ---
 
 # /hotfix — Parche de Emergencia en Producción

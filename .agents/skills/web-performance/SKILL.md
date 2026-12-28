@@ -1,6 +1,6 @@
 ---
 name: web-performance
-description: Rendimiento de webs y APIs medido antes de optimizar - Core Web Vitals, bundle, carga diferida, imágenes, caché, latencia p95 y SQL. Usar cuando una página o endpoint es lento o antes de un lanzamiento. No usar para logs y alertas (observability).
+description: Rendimiento web/API medido antes de optimizar: Core Web Vitals, bundle, lazy load, imágenes, caché, p95 y SQL. Usar si hay lentitud o pre-lanzamiento. No usar para logs/alertas (observability).
 ---
 
 # Rendimiento Web y de APIs

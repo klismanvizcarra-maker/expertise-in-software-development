@@ -1,6 +1,6 @@
 ---
 name: finops-cost-optimization
-description: Auditoría y reducción de costes cloud - dimensionamiento de serverless y contenedores, consultas en warehouses, ciclo de vida de almacenamiento, egress y alertas de presupuesto. Usar al auditar costes antes de producción. No usar para latencia (web-performance) ni builds (devops-cloud-agent).
+description: Reducción de costes cloud: dimensionamiento serverless/contenedores, queries warehouse, almacenamiento, egress y alertas. Usar al auditar costes pre-producción. No usar para latencia (web-performance) ni builds (devops-cloud-agent).
 ---
 
 # FinOps & Cost Optimization

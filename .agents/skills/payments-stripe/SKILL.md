@@ -1,6 +1,6 @@
 ---
 name: payments-stripe
-description: Cobros con Stripe - suscripciones y pagos con Checkout, portal de cliente, webhooks firmados e idempotentes, sincronización en PostgreSQL y acceso por plan. Usar al añadir planes, paywalls o facturación, o depurar webhooks. No usar para definir precios (product-manager-agent).
+description: Cobros con Stripe: Checkout, suscripciones, portal, webhooks firmados e idempotentes, sync PostgreSQL y acceso por plan. Usar al añadir facturación o webhooks. No usar para definir precios (product-manager-agent).
 ---
 
 # Pagos con Stripe

@@ -1,6 +1,6 @@
 ---
 name: observability
-description: Observabilidad en producción - logs JSON con correlación y sin datos sensibles, métricas RED, trazas OpenTelemetry, reporte de errores, health checks y alertas con runbook. Usar al preparar un servicio para producción o definir SLO. No usar para velocidad (web-performance).
+description: Observabilidad: logs JSON con correlación, métricas RED, trazas OpenTelemetry, errores, health checks y alertas con runbook. Usar al preparar producción o SLOs. No usar para velocidad (web-performance).
 ---
 
 # Observabilidad

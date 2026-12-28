@@ -1,6 +1,6 @@
 ---
 name: data-engineer-agent
-description: Pipelines de datos ETL/ELT y modelos analíticos - medallion, dbt, lotes y streaming, warehouses (BigQuery, Snowflake, ClickHouse, DuckDB), calidad y linaje. Usar al construir pipelines o modelos analíticos. No usar para la base transaccional de la app (database-architect-agent).
+description: Pipelines ETL/ELT y analítica: medallion, dbt, streaming, warehouses (BigQuery, Snowflake, ClickHouse, DuckDB), calidad y linaje. Usar al crear datos analíticos. No usar para BD transaccional (database-architect-agent).
 ---
 
 # Data Engineer Agent

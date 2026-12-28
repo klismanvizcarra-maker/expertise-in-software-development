@@ -1,6 +1,6 @@
 ---
 name: pr-review
-description: Prepara y revisa Pull Requests - descripción con plantilla, lectura crítica del diff (contratos, migraciones, pruebas), commits y conflictos. Usar cuando piden revisar un PR o diff. No usar para entregar a QA (handoff), el veredicto (qa-review) ni reestructurar código (refactor).
+description: Prepara y revisa PRs: plantilla, revisión crítica del diff (contratos, migraciones, tests), commits y conflictos. Usar al revisar un PR o diff. No usar para entregar (handoff), veredicto (qa-review) ni refactor (refactor).
 ---
 
 # Revisión Técnica de Pull Requests (`/pr-review`)

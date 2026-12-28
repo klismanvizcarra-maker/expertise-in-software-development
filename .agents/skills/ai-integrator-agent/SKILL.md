@@ -1,6 +1,6 @@
 ---
 name: ai-integrator-agent
-description: Integra LLMs en el producto (Ollama, Claude, Gemini, OpenAI) - prompts, salidas estructuradas, tool calling, streaming, RAG con embeddings y defensa ante prompt injection. Usar al crear o depurar funcionalidades con IA. No usar para backend sin IA (backend-agent).
+description: Integra LLMs (Ollama, Claude, Gemini, OpenAI): prompts, structured outputs, tool calling, streaming, RAG y defensa prompt injection. Usar al crear funciones con IA. No usar para backend sin IA (backend-agent).
 ---
 
 # AI & LLM Integrator Agent

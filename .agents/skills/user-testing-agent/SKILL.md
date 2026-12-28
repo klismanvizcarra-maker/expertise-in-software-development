@@ -1,6 +1,6 @@
 ---
 name: user-testing-agent
-description: Rol que simula usuarios reales navegando la app en vivo (UAT exploratorio) - casos límite, móvil, tiempos percibidos y rechazo de entregas con fallos. Usar para validar pantallas antes de QA final (flujo guiado en probar-usuario). No usar para auditar código (qa-security-agent) ni E2E (e2e-testing).
+description: UAT exploratorio simulando usuarios reales: casos límite, móvil, tiempos percibidos y rechazo con fallos. Usar para validar pantallas antes de QA (flujo probar-usuario). No usar para auditar código (qa-security-agent) ni E2E (e2e-testing).
 ---
 
 # user-testing-agent — Agente de Pruebas de Usuario (UAT y Exploración Humana)

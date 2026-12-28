@@ -1,6 +1,6 @@
 ---
 name: resilience-engineering
-description: Tolerancia a fallos en red, APIs de terceros y persistencia - circuit breakers, timeouts, reintentos con backoff y jitter, fallbacks y bulkheads. Usar al consumir APIs externas o diseñar alta disponibilidad. No usar para colas (async-jobs) ni métricas y alertas (observability).
+description: Tolerancia a fallos en red, APIs y BD: circuit breakers, timeouts, reintentos con backoff/jitter, fallbacks y bulkheads. Usar al consumir APIs externas o alta disponibilidad. No usar para colas (async-jobs) ni alertas (observability).
 ---
 
 # resilience-engineering — Ingeniería de Resiliencia y Tolerancia a Fallos

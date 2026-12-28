@@ -1,6 +1,6 @@
 ---
 name: stack-vue-nuxt-postgres
-description: Stack Nuxt 3 + Vue 3 con Pinia, Nitro, Drizzle y Zod - pages, composables, server/api e hidratación SSR. Usar cuando el proyecto use Nuxt o Vue.
+description: Nuxt 3 + Vue 3 + Pinia + Nitro + Drizzle + Zod: pages, composables, server/api y SSR. Usar cuando el proyecto use Nuxt o Vue.
 ---
 
 # Stack: Vue 3 + Nuxt 3 + Pinia + Drizzle ORM + PostgreSQL

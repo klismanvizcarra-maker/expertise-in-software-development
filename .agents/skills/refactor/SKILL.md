@@ -1,6 +1,6 @@
 ---
 name: refactor
-description: Reestructura código sin cambiar su comportamiento - tests de caracterización y pasos pequeños con la suite en verde. Usar cuando piden refactorizar, limpiar, extraer, renombrar o desacoplar código que funciona, o saldar deuda. No usar para errores (bugfix) ni funcionalidades (nueva-tarea).
+description: Reestructura código preservando comportamiento: tests de caracterización y pasos pequeños en verde. Usar para limpiar, extraer, renombrar o saldar deuda. No usar para bugs (bugfix) ni features (nueva-tarea).
 ---
 
 # /refactor — Reestructurar sin Cambiar el Comportamiento

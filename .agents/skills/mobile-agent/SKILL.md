@@ -1,6 +1,6 @@
 ---
 name: mobile-agent
-description: Apps móviles con React Native/Expo, Flutter, Capacitor, SwiftUI o Kotlin - navegación, deep links, hardware, permisos, push, offline y publicación en tiendas. Usar al construir, depurar o publicar una app móvil. No usar para webs (frontend-agent) ni endpoints (backend-agent).
+description: Apps móviles (React Native/Expo, Flutter, Capacitor, SwiftUI, Kotlin): navegación, deep links, permisos, push, offline y tiendas. Usar al crear apps móviles. No usar para web (frontend-agent) ni APIs (backend-agent).
 ---
 
 # Mobile Agent

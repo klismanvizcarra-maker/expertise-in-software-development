@@ -1,6 +1,6 @@
 ---
 name: product-manager-agent
-description: Ideas convertidas en especificaciones - PRD, historias con Gherkin, user flows, estados de pantalla, MVP, monetización y analítica. Usar cuando llega una idea sin definir o requerimientos ambiguos. No usar para crear tareas (orchestrator-agent) ni el plan con fases (crear-plan).
+description: Convierte ideas en specs: PRD, historias Gherkin, user flows, estados, MVP, monetización y analítica. Usar cuando hay ideas ambiguas. No usar para crear tareas (nueva-tarea, orchestrator-agent) ni plan con fases (crear-plan).
 ---
 
 # Product Manager Agent

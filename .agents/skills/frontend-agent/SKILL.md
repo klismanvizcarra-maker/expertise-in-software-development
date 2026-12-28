@@ -1,6 +1,6 @@
 ---
 name: frontend-agent
-description: Interfaces web en React, Next.js, Vue, Angular o Svelte - pantallas, formularios, componentes, estado, APIs por contrato y estados de carga, vacío y error. Usar al crear o depurar pantallas web. No usar para tokens visuales (ui-ux-agent) ni apps nativas (mobile-agent).
+description: UI web (React, Next.js, Vue, Angular, Svelte): pantallas, formularios, estado, APIs por contrato y carga/vacío/error. Usar al crear/depurar vistas web. No usar para tokens (ui-ux-agent) ni móvil (mobile-agent).
 ---
 
 # Frontend Agent

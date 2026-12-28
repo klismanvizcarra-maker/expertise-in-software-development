@@ -10,7 +10,7 @@
 - **Descripción**: `Framework y catálogo multi-agente para Claude Code y Antigravity: directrices de gobernanza, roles especializados, scripts de ciclo de vida de tareas y batería de evals.`
 - **Estado Actual**: `PRODUCTION_READY`
 - **Fase Actual**: `FASE 7: Lanzamiento Enterprise v2.0.0 (MCP, Live Dashboard, CLI Global, Swarm)`
-- **Última Actualización**: `2026-11-22`
+- **Última Actualización**: `2026-12-27`
 - **Iteraciones Críticas Acumuladas**: `0 / 3`
 
 ---
@@ -75,6 +75,11 @@
 | `TASK-113` | DevContainer Oficial para VS Code, Codespaces y Antigravity | devops-cloud-agent | `DONE` | `0/3` | Crear .devcontainer/devcontainer.json y Dockerfile con Node 22 LTS, Python 3, Git, puertos 4200/4201 y hooks preconfigurados; tests en test-scripts.sh pasando |
 | `TASK-114` | Fix: corregir variable de directorio temporal WORK en pruebas de openapi y audit report | qa-security-agent | `DONE` | `0/3` | Reemplazar TMP_DIR por WORK en test-scripts.sh para que las pruebas de contracts export openapi y audit report escriban en el directorio temporal correcto; 462/462 tests pasando |
 | `TASK-115` | Actualizar README y showcase con las 5 nuevas capacidades (TASK-109..113) y 462 tests | docs-architecture-agent | `DONE` | `0/3` | Actualizar badge de tests a 462 passing en README.md, documentar task.sh contracts export, brain fix, stress, audit report y devcontainer; tests y doctor en verde |
+| `TASK-116` | Compactar descripciones de skills para liberar margen bajo 15000 caracteres | docs-architecture-agent | `DONE` | `0/3` | Reducir total de caracteres en lint_descriptions.py por debajo de 13500 manteniendo Usar y limites No usar; lint_descriptions.py, test-skills.sh y test-scripts.sh en verde |
+| `TASK-117` | Endurecer CI en library.yml, corregir drift documental e ignorar .playwright-mcp | devops-cloud-agent | `TODO` | `0/3` | library.yml ejecuta test-mcp.mjs, py_compile de .agents/scripts/*.py y smoke check de bin/skill-maestro.js; README.md corregido (badge library.yml, v2.1.0, 15 Tools); GLOBAL_STATE.md test count alineado; .playwright-mcp/ en .gitignore |
+| `TASK-118` | Paridad de stacks stack-fastapi-mongodb y stack-react-native-expo y validacion en test-skills.sh | devops-cloud-agent | `TODO` | `0/3` | Anadir secciones para fastapi-mongodb y react-native-expo en AGENTS.md §8 y soporte --stack en init-project.sh; test-skills.sh valida paridad de stacks contra AGENTS.md y enlaces; tests en test-scripts.sh pasando |
+| `TASK-119` | Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias | docs-architecture-agent | `TODO` | `0/3` | Crear references/ concisos y verificados para stack-fastapi-mongodb, stack-react-native-expo, devops-cloud-agent, devsecops-agent, ai-integrator-agent y data-engineer-agent y enlazarlos desde sus SKILL.md; test-skills.sh en verde |
+| `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto | orchestrator-agent | `TODO` | `0/3` | Mover hitos antiguos de §7 de GLOBAL_STATE.md a .agents/archive/ preservando las ultimas 20 filas y tareas activas; reducir tamano de GLOBAL_STATE.md significativamente; validate-state.sh y task.sh doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -389,3 +394,5 @@
 | `2026-11-22` | devops-cloud-agent | orchestrator-agent | `TASK-114` | Aprobada por QA -> DONE. Lección: LL-024. |
 | `2026-11-22` | docs-architecture-agent | qa-security-agent | `TASK-115` | Actualizado README.md con el nuevo conteo de 462 pruebas deterministas pasando y showcase ampliado para openapi, brain fix, stress, audit y devcontainer. Comandos: `grep -q '462 passing' README.md` |
 | `2026-11-22` | qa-security-agent | orchestrator-agent | `TASK-115` | Aprobada por QA -> DONE. Sin lección: documentacion de release y showcase actualizada. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-116` | Compactar descripciones de skills para liberar margen bajo 15000 caracteres. Comandos: `python3 tests/triggers/lint_descriptions.py`, `bash tests/test-skills.sh` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-116` | Aprobada por QA -> DONE. |

@@ -1,6 +1,6 @@
 ---
 name: crear-plan
-description: Plan maestro del proyecto (docs/plan/plan-maestro.md): entrevista de arquitectura, visión, alcance, arquitectura Mermaid, fases (Gantt) y 5 tareas de fase 1. Usar al pedir un roadmap o planificar todo el proyecto. No usar para un requerimiento suelto (nueva-tarea).
+description: Plan maestro (docs/plan/plan-maestro.md): entrevista, visión, alcance, Mermaid, fases y 5 tareas de fase 1. Usar para roadmaps completos. No usar para tareas sueltas (nueva-tarea).
 ---
 
 # /crear-plan — Plan Maestro del Proyecto
