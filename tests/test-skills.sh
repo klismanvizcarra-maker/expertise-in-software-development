@@ -120,6 +120,16 @@ for skill_file in "$ROOT"/.agents/skills/*/SKILL.md; do
     fi
   done <<< "$links"
 
+  # 5. Paridad de skills stack-* con AGENTS.md §8
+  case "$skill_name" in
+    stack-*)
+      if [ -f "$ROOT/AGENTS.md" ] && ! grep -q "$skill_name" "$ROOT/AGENTS.md"; then
+        red "  ❌ [$skill_name] Falta mapeo de rutas en AGENTS.md §8"
+        file_errors=$((file_errors + 1))
+      fi
+      ;;
+  esac
+
   if [ $file_errors -eq 0 ]; then
     green "  ✅ [$skill_name] Válida"
   else

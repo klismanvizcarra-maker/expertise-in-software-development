@@ -186,6 +186,19 @@ Para prevenir colisiones o sobreescrituras accidentales entre especialistas, cad
 >   - **`qa-security-agent`**: `test/`, `*.spec.ts` (Jest/Vitest unitarios y Supertest e2e).
 >   - **`devops-cloud-agent`**: `Dockerfile`, `docker-compose.yml`, `.github/workflows/`, `nest-cli.json`, `.env.example`.
 >   - **Frontend**: independiente; consume el contrato OpenAPI de `/api/docs`.
+> - **FastAPI + MongoDB (`stack-fastapi-mongodb`)**:
+>   - **`backend-agent`**: `app/api/` (routers y dependencias), `app/services/`, `app/schemas/`, `app/core/`, `app/main.py`.
+>   - **`database-architect-agent`**: `app/models/` (documentos Beanie), `app/db/` (cliente Motor e índices), scripts de seed.
+>   - **`domain-logic-agent`**: `app/domain/` (funciones puras sin FastAPI ni Motor).
+>   - **`qa-security-agent`**: `tests/` (`pytest-asyncio` y pruebas de integración).
+>   - **`devops-cloud-agent`**: `Dockerfile`, `docker-compose.yml`, `.github/workflows/`, `pyproject.toml`, `.env.example`.
+>   - **Frontend**: independiente; consume el contrato OpenAPI de `/openapi.json`.
+> - **React Native + Expo (`stack-react-native-expo`)**:
+>   - **`mobile-agent`**: `app/` (rutas Expo Router), `src/screens/`, `src/components/`, `src/hooks/`, `src/storage/` (MMKV/SQLite), `app.config.ts`.
+>   - **`ui-ux-agent`**: `src/theme/`, tokens de diseño, estilos compartidos y accesibilidad móvil.
+>   - **`domain-logic-agent`**: `src/domain/` (funciones puras de negocio y validación).
+>   - **`qa-security-agent`**: `__tests__/`, `*.test.tsx`, `e2e/` (Jest/Testing Library y Maestro/Detox).
+>   - **`devops-cloud-agent`**: `eas.json`, `app.config.ts`, `.github/workflows/`, `.env.example`.
 
 > **Regla de Coordinación**: Si una tarea requiere cambios cruzados (ej. nuevo endpoint + nueva pantalla), el Orchestrator debe asignar subtareas independientes a cada especialista.
 
