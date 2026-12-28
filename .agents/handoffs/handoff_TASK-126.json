@@ -1,0 +1,20 @@
+{
+  "task_id": "TASK-126",
+  "summary": "Release v2.2.0: bump de version, CHANGELOG desde git log v2.1.0..HEAD y tag v2.2.0",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:16:51Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/VERSION" },
+    { "type": "file", "path": "CHANGELOG.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "README.md" },
+    { "type": "file", "path": "package.json" }
+  ],
+  "verification_commands": [
+    "./.agents/scripts/task.sh doctor",
+    "python3 tests/triggers/lint_descriptions.py",
+    "node tests/test-mcp.mjs"
+  ]
+}

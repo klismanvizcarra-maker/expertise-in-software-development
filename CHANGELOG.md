@@ -2,6 +2,28 @@
 
 Todos los cambios relevantes de la librería SKILL MAESTRO. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado, [SemVer](https://semver.org/lang/es/). La versión instalada en un proyecto está en `.agents/VERSION`; `init-project.sh --update` la sincroniza.
 
+## [2.2.0] - 2026-12-27
+
+### Añadido
+- **Paridad de stacks (`stack-fastapi-mongodb` y `stack-react-native-expo`)**: soporte en `init-project.sh` (`--stack fastapi-mongodb`, `--stack expo`), mapeo de rutas en `AGENTS.md` §8 y verificación automática de paridad `stack-*` en `tests/test-skills.sh` (TASK-118).
+- **Referencias técnicas completas (`references/`)**:
+  - `stack-fastapi-mongodb`, `stack-react-native-expo`, `devops-cloud-agent`, `devsecops-agent`, `ai-integrator-agent` y `data-engineer-agent` (TASK-119).
+  - `compliance-legal-agent`, `orchestrator-agent`, `product-manager-agent`, `qa-security-agent` y `user-testing-agent` — **17/17 agentes** y **8/8 stacks** con `references/` (TASK-124).
+- **4 nuevas evals deterministas con matriz de mutantes negativos (de 21 a 25)**:
+  - `observability-healthz-redaction` e `i18n-plural-format` (TASK-122).
+  - `web-performance-lcp-cache` y `seo-web-meta-jsonld` (TASK-125).
+- **CI reforzado en `.github/workflows/library.yml`**: ejecuta `node tests/test-mcp.mjs`, smoke check de `bin/skill-maestro.js --help` y `python3 -m py_compile .agents/scripts/*.py` (TASK-117).
+- **Tests de bibliotecas ausentes**: checks de `"instalación incompleta"` para `contracts-lib.sh` y `swarm-lib.sh` en `tests/test-scripts.sh` (TASK-123).
+
+### Cambiado
+- **Descripciones compactadas**: las 56 skills se redujeron de **14,782** a **11,391 / 15,000 caracteres** (`-3,391` chars) preservando `Usar` y límites bidireccionales `No usar` (TASK-116).
+- **Modularización de `task.sh`**: extraídas `.agents/scripts/contracts-lib.sh` y `.agents/scripts/swarm-lib.sh`, reduciendo `task.sh` de 2,001 a 1,623 líneas (TASK-121).
+- **Reducción de contexto en `GLOBAL_STATE.md`**: archivadas 278 filas históricas de §7 en `.agents/archive/history_2026-12-27.md` (de 106 KB a 16 KB) (TASK-120).
+- **Documentación e higiene**: badge de CI en `README.md` apuntando a `library.yml`, diagrama `15 Tools`, conteo de tests alineado en `GLOBAL_STATE.md` y `.playwright-mcp/` añadido a `.gitignore` (TASK-117).
+
+### Corregido
+- **Aviso `Broken pipe` en `scan-secrets.sh`**: silenciado en los mensajes de ayuda finales ante cierre temprano de pipe (TASK-123).
+
 ## [2.1.0] - 2026-11-22
 
 ### Añadido (Hito: Autonomía Operativa, Mocks, Enjambres Paralelos y Auto-Sanación de CI)
