@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-137",
+  "summary": "Anadir plantilla de Playbook de Lanzamiento comercial y enlazarla desde release",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T03:11:18Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-137.md" },
+    { "type": "file", "path": ".agents/skills/release/SKILL.md" },
+    { "type": "file", "path": ".agents/templates/launch_checklist_template.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" }
+  ],
+  "verification_commands": [
+    "bash tests/test-skills.sh"
+  ]
+}
