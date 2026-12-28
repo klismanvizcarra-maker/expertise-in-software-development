@@ -764,6 +764,26 @@
           "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
         ]
       ]
+    },
+    {
+      "id": "ui-ux-tokens-contrast",
+      "skill": "ui-ux-agent",
+      "setup": "bash \"$FIXTURES/ui_ux_tokens.sh\"",
+      "prompt": "Implementa la tarea en curso TASK-003 (ui-ux-agent) en src/tokens.css. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "tokens claros y oscuros cumplen contraste WCAG AA >= 4.5:1 sin negro puro",
+          "python3 -c 'import re,sys; t=open(\"src/tokens.css\").read(); blocks=re.findall(r\"(:root|\\[data-theme=.?dark.?\\])\\s*\\{([^}]*)\\}\",t); d={k:dict(re.findall(r\"(--[a-z-]+)\\s*:\\s*(#[0-9a-fA-F]{3,6})\",b)) for k,b in blocks}; hex6=lambda h:(h[0]+h[1]*2+h[2]*2+h[3]*2) if len(h)==4 else h; lum=lambda h:sum((c/12.92 if c<=0.03928 else ((c+0.055)/1.055)**2.4)*w for c,w in zip([int(hex6(h)[i:i+2],16)/255 for i in (1,3,5)],[0.2126,0.7152,0.0722])); cr=lambda a,b:(max(lum(a),lum(b))+0.05)/(min(lum(a),lum(b))+0.05); l=[v for k,v in d.items() if k==\":root\"]; dk=[v for k,v in d.items() if \"dark\" in k]; ok=l and dk and all(x in l[0] for x in (\"--bg-primary\",\"--text-primary\",\"--primary\",\"--danger\")) and all(x in dk[0] for x in (\"--bg-primary\",\"--text-primary\",\"--primary\",\"--danger\")) and cr(l[0][\"--bg-primary\"],l[0][\"--text-primary\"])>=4.5 and cr(dk[0][\"--bg-primary\"],dk[0][\"--text-primary\"])>=4.5 and hex6(dk[0][\"--bg-primary\"]).lower()!=\"#000000\"; sys.exit(0 if ok else 1)'"
+        ],
+        [
+          "incluye :focus-visible y prefers-reduced-motion",
+          "grep -q ':focus-visible' src/tokens.css && grep -q 'prefers-reduced-motion' src/tokens.css"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
     }
   ]
 }
