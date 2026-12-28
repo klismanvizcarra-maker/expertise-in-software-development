@@ -1,0 +1,21 @@
+{
+  "task_id": "TASK-129",
+  "summary": "Anadir evals con mutantes negativos para 5 agentes (ai-integrator, devsecops, data-engineer, compliance-legal, mobile)",
+  "source_agent": "qa-security-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:40:01Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-129.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/evals.json" },
+    { "type": "file", "path": "tests/evals/fixtures/ai_guard.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/compliance_pii.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/data_upsert.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/devsecops_ci.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/mobile_storage.sh" }
+  ],
+  "verification_commands": [
+    "python3 tests/evals/run_evals.py --verify-baselines --only ai-integrator-guardrails,devsecops-ci-hardening,data-engineer-idempotent-upsert,compliance-pii-copyleft,mobile-secure-storage-deeplink"
+  ]
+}
