@@ -2,6 +2,25 @@
 
 Todos los cambios relevantes de la librería SKILL MAESTRO. El formato sigue [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/) y el versionado, [SemVer](https://semver.org/lang/es/). La versión instalada en un proyecto está en `.agents/VERSION`; `init-project.sh --update` la sincroniza.
 
+## [2.3.0] - 2026-12-27
+
+### Añadido
+- **Cerebro declarativo y ranking por reincidencia**:
+  - Reglas declarativas en `.agents/brain/lint_rules.json` (con soporte `unless_file_contains` para `LL-004`, `LL-021`, `LL-024`) ejecutadas por `brain lint` (TASK-127).
+  - Detección de ámbitos muertos (globs sin coincidencias en `git ls-files`) en `brain doctor` (TASK-127).
+  - Ranking ponderado por reincidencia y estado `ACTIVO` en `brain search` (TASK-127).
+- **Cobertura completa de evals para los 17 agentes (de 25 a 35 evals)**:
+  - `ai-integrator-guardrails`, `devsecops-ci-hardening`, `data-engineer-idempotent-upsert`, `compliance-pii-copyleft` y `mobile-secure-storage-deeplink` (TASK-129).
+  - `ui-ux-tokens-contrast` con cálculo real de contraste WCAG AA ≥ 4.5:1 (TASK-131).
+  - `orchestrator-escalation-blocked`, `pm-prd-handoff-bridge`, `docs-adr-linked` y `uat-login-report` (TASK-133).
+- **Matriz de mutantes negativos en CI (`LL-017`)**: `tests/evals/verify_mutants.py` (10/10 OK) integrado en `.github/workflows/library.yml` (TASK-134).
+- **Paridad automática de `*-agent` en `tests/test-skills.sh`**: verifica presencia en `AGENTS.md §8` y `GLOBAL_STATE.md §3` (TASK-130).
+- **Evolución de `research-agent`**: modos `quick`/`full`, guía `references/evaluacion-tecnica.md`, escala de confianza `A/B/C`, `[verificar vigencia]`, investigación paralela con subagentes, experimentos falsables y bloque **Input directo para PRD** en la plantilla (TASK-128).
+- **Evolución de `ui-ux-agent` (4 referencias)**: `design-quality-patterns.md` (anti-slop y matriz de estados), `domain-ui-patterns.md` (Dashboard SaaS, Checkout, Wizards, Tablas densas) y `tailwind-v4-tokens.md` (`@theme inline` + dark mode) (TASK-131, TASK-132).
+
+### Cambiado
+- **Puentes de traspaso y enlaces cruzados**: traspaso a `orchestrator-agent` en `product-manager-agent`, a `backend-agent` en `database-architect-agent`, a `frontend-agent` en `ui-ux-agent` y coordinación explícita en `mobile-agent`, `ui-ux-agent` y `docs-architecture-agent` (TASK-130, TASK-131).
+
 ## [2.2.0] - 2026-12-27
 
 ### Añadido
