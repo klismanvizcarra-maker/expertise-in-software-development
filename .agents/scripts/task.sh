@@ -1540,6 +1540,16 @@ EOF_ARCH
     exec python3 "$STRESS_SCRIPT" "${@:2}"
     ;;
 
+  verify-ui)
+    if ! command -v python3 >/dev/null 2>&1; then
+      die "python3 es requerido para task.sh verify-ui."
+    fi
+    VUI_SCRIPT="$SCRIPT_DIR/verify-ui.py"
+    [ -f "$VUI_SCRIPT" ] || VUI_SCRIPT="$PROJECT_ROOT/.agents/scripts/verify-ui.py"
+    [ -f "$VUI_SCRIPT" ] || die "Script verify-ui.py no encontrado."
+    exec python3 "$VUI_SCRIPT" "${@:2}"
+    ;;
+
   audit)
     sub="${2:-report}"
     case "$sub" in

@@ -1277,6 +1277,9 @@ check "task.sh contracts mock inicia el servidor mock y responde en /__health y 
 check "task.sh contracts export openapi genera especificacion OpenAPI 3.1 valida en JSON" '$T contracts export openapi --file "$ROOT/.agents/templates/contracts_template.json" | grep -q "\"openapi\": \"3.1.0\""'
 check "task.sh contracts export openapi con --output escribe archivo y genera paths" 'rm -f "$WORK/oapi_out.json"; $T contracts export openapi --file "$ROOT/.agents/templates/contracts_template.json" --output "$WORK/oapi_out.json" >/dev/null 2>&1 && [ -f "$WORK/oapi_out.json" ] && grep -q "\"/auth/login\"" "$WORK/oapi_out.json"'
 check "task.sh contracts types genera tipos TypeScript y ApiContracts" 'rm -f "$WORK/api-types.ts"; $T contracts types --file "$ROOT/.agents/templates/contracts_template.json" --output "$WORK/api-types.ts" >/dev/null 2>&1 && grep -q "export interface ApiContracts" "$WORK/api-types.ts" && grep -q "/auth/login" "$WORK/api-types.ts"'
+printf '<!doctype html><html lang="es"><head><meta name="viewport" content="width=device-width"><title>Demo</title></head><body><main><img src="a.png" alt="ok"></main></body></html>\n' > "$WORK/good.html"
+printf '<html><head></head><body><img src="a.png"></body></html>\n' > "$WORK/bad.html"
+check "task.sh verify-ui aprueba HTML valido y rechaza HTML sin lang/title/alt" '$T verify-ui --file "$WORK/good.html" >/dev/null 2>&1 && ! $T verify-ui --file "$WORK/bad.html" >/dev/null 2>&1'
 
 # 10. task.sh seed
 check "task.sh seed genera JSON válido con usuarios y transacciones" '$T seed --count 3 | grep -q "\"users_count\": 3"'

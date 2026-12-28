@@ -1,0 +1,21 @@
+{
+  "task_id": "TASK-138",
+  "summary": "Anadir task.sh verify-ui (smoke HTML/a11y/headers) y starter templates minimos",
+  "source_agent": "devops-cloud-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T03:12:20Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-138.md" },
+    { "type": "file", "path": ".agents/scripts/task.sh" },
+    { "type": "file", "path": ".agents/scripts/verify-ui.py" },
+    { "type": "file", "path": ".agents/templates/starter/.env.example" },
+    { "type": "file", "path": ".agents/templates/starter/docker-compose.yml" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/test-scripts.sh" }
+  ],
+  "verification_commands": [
+    "python3 -m py_compile .agents/scripts/verify-ui.py",
+    "./.agents/scripts/task.sh doctor"
+  ]
+}
