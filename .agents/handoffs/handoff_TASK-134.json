@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-134",
+  "summary": "Automatizar matriz de mutantes negativos en CI (verify_mutants.py)",
+  "source_agent": "devops-cloud-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:55:29Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-134.md" },
+    { "type": "file", "path": ".github/workflows/library.yml" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/verify_mutants.py" }
+  ],
+  "verification_commands": [
+    "python3 tests/evals/verify_mutants.py"
+  ]
+}
