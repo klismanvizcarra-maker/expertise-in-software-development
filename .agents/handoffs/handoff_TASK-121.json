@@ -1,0 +1,19 @@
+{
+  "task_id": "TASK-121",
+  "summary": "Refactor: modularizar task.sh extrayendo contracts-lib.sh y swarm-lib.sh",
+  "source_agent": "devops-cloud-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:07:48Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/scripts/contracts-lib.sh" },
+    { "type": "file", "path": ".agents/scripts/swarm-lib.sh" },
+    { "type": "file", "path": ".agents/scripts/task.sh" },
+    { "type": "file", "path": "GLOBAL_STATE.md" }
+  ],
+  "verification_commands": [
+    "bash -n .agents/scripts/task.sh .agents/scripts/contracts-lib.sh .agents/scripts/swarm-lib.sh",
+    "bash tests/test-flow.sh",
+    "./.agents/scripts/task.sh doctor"
+  ]
+}
