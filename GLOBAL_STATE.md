@@ -87,6 +87,7 @@
 | `TASK-125` | Ampliar tests/evals con evals de web-performance y seo-web con matriz de mutantes negativos | qa-security-agent | `DONE` | `0/3` | Anadir evals web-performance-lcp-cache y seo-web-meta-jsonld con fixtures ejecutables, verificacion FAIL_INIT y matriz de mutantes negativos en tests/evals/evals.json |
 | `TASK-126` | Release v2.2.0: bump de version, CHANGELOG desde git log v2.1.0..HEAD y tag v2.2.0 | docs-architecture-agent | `DONE` | `0/3` | Actualizar .agents/VERSION y package.json a 2.2.0; documentar [2.2.0] en CHANGELOG.md contrastado con git log v2.1.0..HEAD (LL-019); doctor y tests en verde; tag v2.2.0 |
 | `TASK-127` | Mejorar cerebro: ampliar brain lint (LL-004/LL-021/LL-024), reglas declarativas y deteccion de ambitos muertos | devops-cloud-agent | `DONE` | `0/3` | Anadir reglas LL-004, LL-021 y LL-024 y soporte de .agents/brain/lint_rules.json en brain-lib.sh; brain doctor avisa de ambitos muertos (globs sin coincidencia); brain search/for ponderan reincidencias; tests en test-scripts.sh pasando y doctor en verde |
+| `TASK-128` | Mejorar skill research-agent: modos quick/full, evaluacion tecnica, fuentes A/B/C, subagentes, experimentos e input para PRD | docs-architecture-agent | `DONE` | `0/3` | Anadir references/evaluacion-tecnica.md; actualizar SKILL.md de research-agent con modos quick/full, escala de fuentes A/B/C y frescura, investigacion paralela con subagentes e hipotesis falsables; anadir bloque Input directo para PRD en research_report_template.md; test-skills.sh y lint_descriptions.py en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -149,3 +150,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-126` | Aprobada por QA -> DONE. |
 | `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-127` | Mejorar cerebro: ampliar brain lint (LL-004/LL-021/LL-024), reglas declarativas y deteccion de ambitos muertos. Comandos: `./.agents/scripts/task.sh brain lint`, `./.agents/scripts/task.sh brain doctor`, `./.agents/scripts/task.sh brain search eval` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-127` | Aprobada por QA -> DONE. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-128` | Mejorar skill research-agent: modos quick/full, evaluacion tecnica, fuentes A/B/C, subagentes, experimentos e input para PRD. Comandos: `bash tests/test-skills.sh`, `python3 tests/triggers/lint_descriptions.py`, `python3 tests/evals/run_evals.py --verify-baselines --only research-benchmark-report` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-128` | Aprobada por QA -> DONE. |
