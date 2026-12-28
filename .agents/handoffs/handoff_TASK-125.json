@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-125",
+  "summary": "Ampliar tests/evals con evals de web-performance y seo-web con matriz de mutantes negativos",
+  "source_agent": "qa-security-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:16:22Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/evals.json" },
+    { "type": "file", "path": "tests/evals/fixtures/seo_jsonld.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/web_perf_cache.sh" }
+  ],
+  "verification_commands": [
+    "python3 tests/evals/run_evals.py --verify-baselines --only web-performance-lcp-cache,seo-web-meta-jsonld"
+  ]
+}

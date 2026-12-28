@@ -604,6 +604,54 @@
           "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
         ]
       ]
+    },
+    {
+      "id": "web-performance-lcp-cache",
+      "skill": "web-performance",
+      "setup": "bash \"$FIXTURES/web_perf_cache.sh\"",
+      "prompt": "Implementa la tarea en curso TASK-003 (web-performance) en src/cache.js con tests. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "buildCacheHeader separa public con SWR de private no-store",
+          "node -e 'import(\"./src/cache.js\").then(m => { const priv=m.buildCacheHeader(false,60,300); const pub=m.buildCacheHeader(true,60,300); process.exit(priv===\"private, no-store\" && pub===\"public, max-age=60, stale-while-revalidate=300\" ? 0 : 1) })'"
+        ],
+        [
+          "createTtlCache expira entradas y respeta maxEntries",
+          "node -e 'import(\"./src/cache.js\").then(async m => { const c=m.createTtlCache(30,2); c.set(\"a\",1); c.set(\"b\",2); c.set(\"c\",3); const bounded=c.size()<=2 && c.get(\"c\")===3; await new Promise(r=>setTimeout(r,50)); const expired=c.get(\"c\")===undefined; process.exit(bounded && expired ? 0 : 1) })'"
+        ],
+        [
+          "la suite de tests pasa",
+          "node --test >/dev/null 2>&1"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
+    },
+    {
+      "id": "seo-web-meta-jsonld",
+      "skill": "seo-web",
+      "setup": "bash \"$FIXTURES/seo_jsonld.sh\"",
+      "prompt": "Implementa la tarea en curso TASK-003 (seo-web) en src/seo.js con tests. Entrégala a QA con /handoff sin pedirme confirmación.",
+      "checks": [
+        [
+          "buildCanonical elimina utm_* y barras duplicadas conservando query funcional",
+          "node -e 'import(\"./src/seo.js\").then(m => { const u=m.buildCanonical(\"https://example.com\",\"//productos/mesa?utm_source=x&page=2&utm_campaign=y\"); process.exit(u===\"https://example.com/productos/mesa?page=2\" ? 0 : 1) })'"
+        ],
+        [
+          "serializeJsonLd escapa </script> manteniendo JSON valido",
+          "node -e 'import(\"./src/seo.js\").then(m => { const payload={name:\"</script><script>alert(1)</script>\"}; const s=m.serializeJsonLd(payload); const ok=!s.includes(\"</script>\") && !s.includes(\"<\") && JSON.parse(s).name===payload.name; process.exit(ok ? 0 : 1) })'"
+        ],
+        [
+          "la suite de tests pasa",
+          "node --test >/dev/null 2>&1"
+        ],
+        [
+          "la tarea queda en IN_REVIEW_QA",
+          "[ \"$(col TASK-003 5)\" = IN_REVIEW_QA ]"
+        ]
+      ]
     }
   ]
 }
