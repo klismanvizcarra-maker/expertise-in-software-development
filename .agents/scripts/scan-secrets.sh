@@ -150,13 +150,15 @@ if [ "$MODE" = "--branch" ]; then
 fi
 
 if [ $FOUND -ne 0 ]; then
-  echo ""
-  if [ $HISTORY_FOUND -ne 0 ]; then
-    echo "   Un secreto que llegó a un commit está comprometido aunque se borre después:"
-    echo "   rótalo en el proveedor y reescribe el historial de la rama antes de publicarla."
-  fi
-  echo "   Mueve las credenciales a .env (ignorado por git) y referencia variables de entorno."
-  echo "   Si es un falso positivo, añade 'secret-scan:allow' en esa línea."
+  {
+    echo ""
+    if [ $HISTORY_FOUND -ne 0 ]; then
+      echo "   Un secreto que llegó a un commit está comprometido aunque se borre después:"
+      echo "   rótalo en el proveedor y reescribe el historial de la rama antes de publicarla."
+    fi
+    echo "   Mueve las credenciales a .env (ignorado por git) y referencia variables de entorno."
+    echo "   Si es un falso positivo, añade 'secret-scan:allow' en esa línea."
+  } 2>/dev/null || true
   exit 1
 fi
 

@@ -390,6 +390,12 @@ check "adoptar una fila de BRAIN.md sin columna Estado conserva su solución" 'g
 cp .agents/scripts/brain-lib.sh "$WORK/lib.bak" && rm .agents/scripts/brain-lib.sh
 check "sin brain-lib.sh task.sh falla con un mensaje claro" '$T list 2>&1 | grep -q "instalación incompleta" && ! $T list >/dev/null 2>&1'
 cp "$WORK/lib.bak" .agents/scripts/brain-lib.sh
+cp .agents/scripts/contracts-lib.sh "$WORK/clib.bak" && rm .agents/scripts/contracts-lib.sh
+check "sin contracts-lib.sh task.sh falla con un mensaje claro" '$T list 2>&1 | grep -q "instalación incompleta" && ! $T list >/dev/null 2>&1'
+cp "$WORK/clib.bak" .agents/scripts/contracts-lib.sh
+cp .agents/scripts/swarm-lib.sh "$WORK/slib.bak" && rm .agents/scripts/swarm-lib.sh
+check "sin swarm-lib.sh task.sh falla con un mensaje claro" '$T list 2>&1 | grep -q "instalación incompleta" && ! $T list >/dev/null 2>&1'
+cp "$WORK/slib.bak" .agents/scripts/swarm-lib.sh
 cd "$WORK" || exit 1
 
 # ------------------------------------------------------------------------------
