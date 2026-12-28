@@ -31,6 +31,8 @@ jobs:
         run: bash tests/test-skills.sh
       - name: Línea base de las evals (FAIL_INIT, sin LLM)
         run: python3 tests/evals/run_evals.py --verify-baselines --jobs 4
+      - name: Matriz de mutantes negativos de evals (LL-017)
+        run: python3 tests/evals/verify_mutants.py
       - name: Pruebas del servidor MCP (Node.js)
         run: node tests/test-mcp.mjs
       - name: Smoke check de CLI global
