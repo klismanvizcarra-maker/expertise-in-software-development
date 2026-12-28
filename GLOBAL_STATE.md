@@ -80,6 +80,8 @@
 | `TASK-118` | Paridad de stacks stack-fastapi-mongodb y stack-react-native-expo y validacion en test-skills.sh | devops-cloud-agent | `DONE` | `0/3` | Anadir secciones para fastapi-mongodb y react-native-expo en AGENTS.md §8 y soporte --stack en init-project.sh; test-skills.sh valida paridad de stacks contra AGENTS.md y enlaces; tests en test-scripts.sh pasando |
 | `TASK-119` | Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias | docs-architecture-agent | `DONE` | `0/3` | Crear references/ concisos y verificados para stack-fastapi-mongodb, stack-react-native-expo, devops-cloud-agent, devsecops-agent, ai-integrator-agent y data-engineer-agent y enlazarlos desde sus SKILL.md; test-skills.sh en verde |
 | `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto | orchestrator-agent | `DONE` | `0/3` | Mover hitos antiguos de §7 de GLOBAL_STATE.md a .agents/archive/ preservando las ultimas 20 filas y tareas activas; reducir tamano de GLOBAL_STATE.md significativamente; validate-state.sh y task.sh doctor en verde |
+| `TASK-121` | Refactor: modularizar task.sh extrayendo contracts-lib.sh y swarm-lib.sh | devops-cloud-agent | `DONE` | `0/3` | Extraer subcomandos contracts y swarm de .agents/scripts/task.sh a .agents/scripts/contracts-lib.sh y .agents/scripts/swarm-lib.sh manteniendo compatibilidad bash 3.2 y LC_ALL=C; init-project.sh copia los nuevos libs si aplica; test-scripts.sh 462/462 OK y task.sh doctor en verde |
+| `TASK-122` | Ampliar tests/evals con nuevas evals de alta discriminancia y mutantes negativos | qa-security-agent | `TODO` | `0/3` | Anadir evals para skills sin cobertura en tests/evals/evals.json con fixtures, soluciones correctas y verificacion de mutantes negativos (LL-017/LL-021); run_evals.py --verify-baselines pasa en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -128,3 +130,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-119` | Aprobada por QA -> DONE. |
 | `2026-12-27` | orchestrator-agent | qa-security-agent | `TASK-120` | Refactor: archivar historial antiguo de GLOBAL_STATE.md para reducir peso de contexto. Comandos: `./.agents/scripts/validate-state.sh`, `./.agents/scripts/task.sh doctor` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-120` | Aprobada por QA -> DONE. |
+| `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-121` | Refactor: modularizar task.sh extrayendo contracts-lib.sh y swarm-lib.sh. Comandos: `bash -n .agents/scripts/task.sh .agents/scripts/contracts-lib.sh .agents/scripts/swarm-lib.sh`, `bash tests/test-flow.sh`, `./.agents/scripts/task.sh doctor` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-121` | Aprobada por QA -> DONE. |
