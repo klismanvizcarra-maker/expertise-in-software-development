@@ -38,3 +38,7 @@ Referencia de almacenamiento nativo, cola offline-first, deep links y cumplimien
 - Usar APIs de navegador (`window`, `document`, `localStorage`) sin abstracción nativa.
 - Secretos o credenciales en texto plano en el dispositivo.
 - Tocar esquemas de base de datos o código del servidor.
+
+## Coordinación con otras skills
+- React Native / Expo: cargar junto con `stack-react-native-expo`.
+- Rendimiento / accesibilidad / offline: coordinar con `resilience-engineering` y `observability`.

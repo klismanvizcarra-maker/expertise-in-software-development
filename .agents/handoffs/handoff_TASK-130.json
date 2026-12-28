@@ -1,0 +1,22 @@
+{
+  "task_id": "TASK-130",
+  "summary": "Mejorar coordinacion de agentes: puentes PRD/BD, enlaces cruzados y paridad automatica en test-skills.sh",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:40:36Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/reviews/qa_TASK-130.md" },
+    { "type": "file", "path": ".agents/skills/database-architect-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/docs-architecture-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/mobile-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/product-manager-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/ui-ux-agent/SKILL.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/test-skills.sh" }
+  ],
+  "verification_commands": [
+    "bash tests/test-skills.sh",
+    "./.agents/scripts/task.sh doctor"
+  ]
+}

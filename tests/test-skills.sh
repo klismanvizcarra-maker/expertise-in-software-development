@@ -120,11 +120,21 @@ for skill_file in "$ROOT"/.agents/skills/*/SKILL.md; do
     fi
   done <<< "$links"
 
-  # 5. Paridad de skills stack-* con AGENTS.md §8
+  # 5. Paridad de skills stack-* con AGENTS.md §8 y *-agent con AGENTS.md / GLOBAL_STATE.md §3
   case "$skill_name" in
     stack-*)
       if [ -f "$ROOT/AGENTS.md" ] && ! grep -q "$skill_name" "$ROOT/AGENTS.md"; then
         red "  ❌ [$skill_name] Falta mapeo de rutas en AGENTS.md §8"
+        file_errors=$((file_errors + 1))
+      fi
+      ;;
+    *-agent)
+      if [ -f "$ROOT/AGENTS.md" ] && ! grep -q "$skill_name" "$ROOT/AGENTS.md"; then
+        red "  ❌ [$skill_name] Falta registro de propiedad en AGENTS.md §8"
+        file_errors=$((file_errors + 1))
+      fi
+      if [ -f "$ROOT/GLOBAL_STATE.md" ] && ! grep -q "$skill_name" "$ROOT/GLOBAL_STATE.md"; then
+        red "  ❌ [$skill_name] Falta registro en matriz de agentes de GLOBAL_STATE.md §3"
         file_errors=$((file_errors + 1))
       fi
       ;;

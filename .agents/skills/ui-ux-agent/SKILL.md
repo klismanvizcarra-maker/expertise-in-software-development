@@ -37,3 +37,7 @@ Eres dueño de la coherencia visual y la usabilidad. Los demás agentes consumen
 - Estilos en línea o colores "sueltos" no armonizados con la paleta.
 - Componentes sin indicador de foco o con contraste insuficiente.
 - Tocar controladores, servicios o persistencia.
+
+## Coordinación con otras skills
+- Auditoría WCAG automatizada: coordinar con `accessibility-testing`.
+- Pantallas públicas indexables y Core Web Vitals: coordinar con `seo-web` y `web-performance`.
