@@ -435,17 +435,37 @@ brain_search() {
   )
   [ -n "$corpus" ] || return 0
   norm=$(printf '%s\n' "$corpus" | norm_text)
-  CORPUS="$corpus" NORM="$norm" TERMS="$terms" awk '
+  local recs
+  recs=$(all_recurrences)
+  CORPUS="$corpus" NORM="$norm" TERMS="$terms" RECS="$recs" awk '
     BEGIN {
+      split(ENVIRON["RECS"], rl, "\n")
+      for (j in rl) {
+        if (rl[j] == "") continue
+        split(rl[j], rf, "\t")
+        rc[rf[1]]++
+      }
       n = split(ENVIRON["CORPUS"], raw, "\n"); split(ENVIRON["NORM"], nrm, "\n")
       nt = split(ENVIRON["TERMS"], t, /[ \t]+/)
       for (k = 1; k <= n; k++) {
         ok = 1
         for (i = 1; i <= nt; i++) if (t[i] != "" && index(nrm[k], t[i]) == 0) { ok = 0; break }
-        if (ok && raw[k] != "") { tab = index(raw[k], "\t"); printf "  [%s] %s\n", substr(raw[k], 1, tab - 1), substr(raw[k], tab + 1) }
+        if (ok && raw[k] != "") {
+          tab = index(raw[k], "\t")
+          kind = substr(raw[k], 1, tab - 1)
+          body = substr(raw[k], tab + 1)
+          score = 0
+          if (kind == "LECCION") {
+            id = body; sub(/[ \t].*$/, "", id)
+            score = (id in rc ? rc[id] * 10 : 0) + (index(body, "; OBSOLETA)") ? 0 : 2)
+          } else if (kind == "GOTCHA") {
+            score = 1
+          }
+          printf "%05d\t%05d\t  [%s] %s\n", 99999 - score, k, kind, body
+        }
       }
     }
-  '
+  ' | sort -k1,1 -k2,2 | cut -f3-
 }
 
 # ------------------------------------------------------------------------------
@@ -591,6 +611,37 @@ brain_doctor() {
         fi
       fi
     fi
+  fi
+  if [ -f "$LL_FILE" ] && command -v python3 >/dev/null 2>&1 && command -v git >/dev/null 2>&1 && git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+    local dead_scopes
+    dead_scopes=$(python3 - "$LL_FILE" <<'PY'
+import fnmatch, re, subprocess, sys
+ll_path = sys.argv[1]
+try:
+    files = subprocess.check_output(["git", "ls-files"], text=True, stderr=subprocess.DEVNULL).splitlines()
+except Exception:
+    sys.exit(0)
+if not files:
+    sys.exit(0)
+with open(ll_path, encoding="utf-8") as fh:
+    for line in fh:
+        if not line.startswith("|"):
+            continue
+        parts = [p.strip().strip("`") for p in line.split("|")]
+        if len(parts) < 10 or not re.match(r"^LL-\d+$", parts[1]):
+            continue
+        lid, scope, state = parts[1], parts[7], parts[8]
+        if state != "ACTIVO" or scope in ("", "*"):
+            continue
+        for g in [x.strip().strip("`") for x in scope.split(",") if x.strip()]:
+            if g == "*":
+                continue
+            pat = g + "*" if g.endswith("/") else g
+            if not any(fnmatch.fnmatch(f, pat) for f in files):
+                print(f"AVISO: {lid} tiene un ámbito sin coincidencias en git ls-files: {g}")
+PY
+)
+    [ -n "$dead_scopes" ] && out="${out}${out:+$'\n'}${dead_scopes}"
   fi
   out=$(printf '%s\n' "$out" | grep -v '^$' || true)
   [ -n "$out" ] && printf '%s\n' "$out"
@@ -804,6 +855,59 @@ brain_lint() {
         ;;
     esac
   done
+
+  # Reglas declarativas opcionales en .agents/brain/lint_rules.json
+  local rules_file="$(dirname "$LL_FILE")/lint_rules.json"
+  if [ -f "$rules_file" ] && command -v python3 >/dev/null 2>&1; then
+    local decl_out
+    decl_out=$(python3 - "$rules_file" "${files[@]}" <<'PY'
+import fnmatch, json, re, sys
+rules_path = sys.argv[1]
+files = sys.argv[2:]
+try:
+    data = json.load(open(rules_path, encoding="utf-8"))
+except Exception as e:
+    print(f"WARN: lint_rules.json invalido: {e}")
+    sys.exit(0)
+rules = data.get("rules", []) if isinstance(data, dict) else []
+count = 0
+for r in rules:
+    rid = r.get("id", "CUSTOM")
+    glob = r.get("glob", "*")
+    pat = r.get("pattern", "")
+    unless = r.get("unless_file_contains", "")
+    msg = r.get("message", "")
+    if not pat:
+        continue
+    rx = re.compile(pat)
+    unless_rx = re.compile(unless) if unless else None
+    for f in files:
+        norm_f = f.lstrip("./")
+        if not fnmatch.fnmatch(norm_f, glob):
+            continue
+        try:
+            content = open(f, encoding="utf-8", errors="ignore").read()
+            if unless_rx and unless_rx.search(content):
+                continue
+            for idx, line in enumerate(content.splitlines(), 1):
+                if line.lstrip().startswith("#") or line.lstrip().startswith("//"):
+                    continue
+                if rx.search(line):
+                    print(f"❌ [{rid}] {msg} ({norm_f}:{idx})")
+                    count += 1
+        except OSError:
+            pass
+if count:
+    print(f"__DECL_VIOLATIONS__={count}")
+PY
+)
+    local decl_hits
+    decl_hits=$(printf '%s\n' "$decl_out" | sed -n 's/^__DECL_VIOLATIONS__=//p' | tail -1)
+    printf '%s\n' "$decl_out" | grep -v '^__DECL_VIOLATIONS__=' | grep -v '^$' || true
+    if [ -n "$decl_hits" ] && [ "$decl_hits" -gt 0 ] 2>/dev/null; then
+      violations=$((violations + decl_hits))
+    fi
+  fi
 
   if [ "$violations" -gt 0 ]; then
     say "❌ [brain lint] Se encontraron $violations violación(es) de antipatrones aprendidos."

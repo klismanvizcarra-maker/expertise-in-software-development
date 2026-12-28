@@ -1,0 +1,25 @@
+{
+  "version": "1.0.0",
+  "rules": [
+    {
+      "id": "LL-024",
+      "glob": "tests/test-scripts.sh",
+      "pattern": "\\$TMP_DIR|\\$\\{TMP_DIR",
+      "message": "Variable TMP_DIR no declarada en test-scripts.sh; usa WORK para archivos temporales."
+    },
+    {
+      "id": "LL-021",
+      "glob": "tests/evals/fixtures/*.mjs",
+      "pattern": "process\\.exit\\(",
+      "unless_file_contains": "process\\.on\\(['\"]exit['\"]",
+      "message": "Evita process.exit() en comprobadores sin cleanup en process.on('exit')."
+    },
+    {
+      "id": "LL-004",
+      "glob": ".agents/scripts/*.sh",
+      "pattern": "git\\s+diff\\s+--name-only(?![^|;]*-z)",
+      "unless_file_contains": "core\\.quotePath=false",
+      "message": "Usa git diff --name-only -z o -c core.quotePath=false para soportar rutas no ASCII y comillas."
+    }
+  ]
+}
