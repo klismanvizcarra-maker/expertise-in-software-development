@@ -1,0 +1,17 @@
+{
+  "task_id": "TASK-122",
+  "summary": "Ampliar tests/evals con nuevas evals de alta discriminancia y mutantes negativos",
+  "source_agent": "qa-security-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:09:01Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": "GLOBAL_STATE.md" },
+    { "type": "file", "path": "tests/evals/evals.json" },
+    { "type": "file", "path": "tests/evals/fixtures/i18n_format.sh" },
+    { "type": "file", "path": "tests/evals/fixtures/observability_health.sh" }
+  ],
+  "verification_commands": [
+    "python3 tests/evals/run_evals.py --verify-baselines --only observability-healthz-redaction,i18n-plural-format"
+  ]
+}
