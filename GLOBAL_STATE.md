@@ -95,6 +95,9 @@
 | `TASK-133` | Completar ultimas 4 evals de agentes (orchestrator, product-manager, docs-architecture, user-testing) | qa-security-agent | `DONE` | `0/3` | Anadir 4 evals con fixtures ejecutables en tests/evals/evals.json (total 35, 17/17 agentes cubiertos contando qa-review); verificar FAIL_INIT con run_evals.py --verify-baselines |
 | `TASK-134` | Automatizar matriz de mutantes negativos en CI (verify_mutants.py) | devops-cloud-agent | `DONE` | `0/3` | Crear tests/evals/verify_mutants.py que ejecute mutantes negativos y soluciones de referencia para evals clave (LL-017) e integrarlo en .github/workflows/library.yml; exit 0 |
 | `TASK-135` | Release v2.3.0: bump de version, CHANGELOG desde git log v2.2.0..HEAD y tag v2.3.0 | docs-architecture-agent | `DONE` | `0/3` | Actualizar .agents/VERSION, package.json y README.md a 2.3.0; documentar [2.3.0] en CHANGELOG.md desde git log v2.2.0..HEAD (LL-019); doctor y checks en verde; tag v2.3.0 |
+| `TASK-136` | Anadir task.sh contracts types para generar tipos TypeScript y cliente tipado desde contracts.json | backend-agent | `DONE` | `0/3` | Implementar .agents/scripts/contracts-types.py y subcomando task.sh contracts types [--file ruta] [--output ruta] generando interfaces TypeScript y mapa de endpoints desde contracts.json; tests en test-scripts.sh y py_compile en verde |
+| `TASK-137` | Anadir plantilla de Playbook de Lanzamiento comercial y enlazarla desde release | docs-architecture-agent | `TODO` | `0/3` | Crear .agents/templates/launch_checklist_template.md (dominio/SSL, backups, Stripe, email SPF/DKIM, alertas, GDPR, rollback) y enlazarla desde .agents/skills/release/SKILL.md; test-skills.sh en verde |
+| `TASK-138` | Anadir task.sh verify-ui (smoke HTML/a11y/headers) y starter templates minimos | devops-cloud-agent | `TODO` | `0/3` | Crear .agents/scripts/verify-ui.py (Python estandar: verifica status HTTP, cabeceras de seguridad, HTML lang, title, alt en img y labels) y comando task.sh verify-ui; anadir .agents/templates/starter/ (docker-compose y .env.example); tests y doctor en verde |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -173,3 +176,5 @@
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-134` | Aprobada por QA -> DONE. |
 | `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-135` | Release v2.3.0: bump de version, CHANGELOG desde git log v2.2.0..HEAD y tag v2.3.0. Comandos: `./.agents/scripts/task.sh doctor`, `python3 tests/evals/verify_mutants.py` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-135` | Aprobada por QA -> DONE. |
+| `2026-12-27` | backend-agent | qa-security-agent | `TASK-136` | Anadir task.sh contracts types para generar tipos TypeScript y cliente tipado desde contracts.json. Comandos: `python3 -m py_compile .agents/scripts/contracts-types.py`, `./.agents/scripts/task.sh contracts types --file .agents/templates/contracts_template.json` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-136` | Aprobada por QA -> DONE. |
