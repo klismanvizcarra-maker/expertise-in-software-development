@@ -94,7 +94,7 @@
 | `TASK-132` | Llevar ui-ux-agent al siguiente nivel: patrones por dominio y receta Tailwind v4 @theme | docs-architecture-agent | `DONE` | `0/3` | Anadir references/domain-ui-patterns.md y references/tailwind-v4-tokens.md alineados con tokens_template.css; enlazar ambos desde ui-ux-agent/SKILL.md; test-skills.sh, lint_descriptions.py y doctor en verde |
 | `TASK-133` | Completar ultimas 4 evals de agentes (orchestrator, product-manager, docs-architecture, user-testing) | qa-security-agent | `DONE` | `0/3` | Anadir 4 evals con fixtures ejecutables en tests/evals/evals.json (total 35, 17/17 agentes cubiertos contando qa-review); verificar FAIL_INIT con run_evals.py --verify-baselines |
 | `TASK-134` | Automatizar matriz de mutantes negativos en CI (verify_mutants.py) | devops-cloud-agent | `DONE` | `0/3` | Crear tests/evals/verify_mutants.py que ejecute mutantes negativos y soluciones de referencia para evals clave (LL-017) e integrarlo en .github/workflows/library.yml; exit 0 |
-| `TASK-135` | Release v2.3.0: bump de version, CHANGELOG desde git log v2.2.0..HEAD y tag v2.3.0 | docs-architecture-agent | `TODO` | `0/3` | Actualizar .agents/VERSION, package.json y README.md a 2.3.0; documentar [2.3.0] en CHANGELOG.md desde git log v2.2.0..HEAD (LL-019); doctor y checks en verde; tag v2.3.0 |
+| `TASK-135` | Release v2.3.0: bump de version, CHANGELOG desde git log v2.2.0..HEAD y tag v2.3.0 | docs-architecture-agent | `DONE` | `0/3` | Actualizar .agents/VERSION, package.json y README.md a 2.3.0; documentar [2.3.0] en CHANGELOG.md desde git log v2.2.0..HEAD (LL-019); doctor y checks en verde; tag v2.3.0 |
 
 > **Estados Válidos**: `BACKLOG` | `TODO` | `AWAITING_HUMAN_APPROVAL` | `IN_PROGRESS` | `IN_REVIEW_QA` | `BLOCKED` | `DONE`
 
@@ -171,3 +171,5 @@
 | `2026-12-27` | orchestrator-agent | orchestrator-agent | `TASK-133` | Aprobada por QA -> DONE. |
 | `2026-12-27` | devops-cloud-agent | qa-security-agent | `TASK-134` | Automatizar matriz de mutantes negativos en CI (verify_mutants.py). Comandos: `python3 tests/evals/verify_mutants.py` |
 | `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-134` | Aprobada por QA -> DONE. |
+| `2026-12-27` | docs-architecture-agent | qa-security-agent | `TASK-135` | Release v2.3.0: bump de version, CHANGELOG desde git log v2.2.0..HEAD y tag v2.3.0. Comandos: `./.agents/scripts/task.sh doctor`, `python3 tests/evals/verify_mutants.py` |
+| `2026-12-27` | qa-security-agent | orchestrator-agent | `TASK-135` | Aprobada por QA -> DONE. |
