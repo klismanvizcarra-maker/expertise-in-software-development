@@ -96,3 +96,7 @@ pytest --cov=app tests/
 | **Zona Horaria en BSON datetime** | MongoDB persiste fechas en UTC truncadas a milisegundos (pierde microsegundos) | Usar siempre `datetime.now(timezone.utc)` y comparar con tolerancia de milisegundos en tests |
 | **Transacciones multi-documento** | `client.start_session()` falla si MongoDB corre como nodo standalone sin replica set | Para desarrollo local, configurar Docker Compose con replica set (`--replSet rs0`) si se requieren transacciones ACID |
 | **Falta de creación de índices** | Consultas lentas si Beanie no crea índices al inicio | Asegurar que `init_beanie` se ejecute en el startup del lifespan antes de admitir tráfico HTTP |
+
+## Referencias
+
+- [Checklist FastAPI + MongoDB (Motor / Beanie)](references/mongodb-beanie-checklist.md)

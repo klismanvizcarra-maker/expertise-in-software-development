@@ -43,3 +43,7 @@ Garantizas que el software se construya, verifique y despliegue de forma reprodu
 - Realizar despliegues forzados o saltarse etapas del pipeline de CI/CD.
 - Ejecutar `git push --force` o destruir recursos de infraestructura sin autorización expresa del usuario.
 - Modificar lógica de negocio o componentes visuales.
+
+## Referencias
+
+- [Checklist Docker, CI/CD y Rollback](references/docker-cicd-checklist.md)

@@ -1,0 +1,26 @@
+{
+  "task_id": "TASK-119",
+  "summary": "Anadir referencias tecnicas (references/) en stacks y agentes clave sin referencias",
+  "source_agent": "docs-architecture-agent",
+  "target_agent": "qa-security-agent",
+  "timestamp": "2026-12-28T02:02:05Z",
+  "iteration": 1,
+  "deliverables": [
+    { "type": "file", "path": ".agents/skills/ai-integrator-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/ai-integrator-agent/references/llm-integration-checklist.md" },
+    { "type": "file", "path": ".agents/skills/data-engineer-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/data-engineer-agent/references/etl-medallion-checklist.md" },
+    { "type": "file", "path": ".agents/skills/devops-cloud-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/devops-cloud-agent/references/docker-cicd-checklist.md" },
+    { "type": "file", "path": ".agents/skills/devsecops-agent/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/devsecops-agent/references/ci-security-checklist.md" },
+    { "type": "file", "path": ".agents/skills/stack-fastapi-mongodb/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/stack-fastapi-mongodb/references/mongodb-beanie-checklist.md" },
+    { "type": "file", "path": ".agents/skills/stack-react-native-expo/SKILL.md" },
+    { "type": "file", "path": ".agents/skills/stack-react-native-expo/references/expo-checklist.md" },
+    { "type": "file", "path": "GLOBAL_STATE.md" }
+  ],
+  "verification_commands": [
+    "bash tests/test-skills.sh"
+  ]
+}

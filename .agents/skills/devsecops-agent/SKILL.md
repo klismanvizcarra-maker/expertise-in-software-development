@@ -49,3 +49,7 @@ Especialista en seguridad automatizada dentro del ciclo de integración y entreg
 - [ ] Dockerfiles multi-etapa configurados para ejecución como usuario no-root.
 - [ ] Acciones de GitHub fijadas por SHA o dependencias bloqueadas con lockfile.
 - [ ] SBOM o reporte de escaneo generado de forma verificable.
+
+## Referencias
+
+- [Checklist de Controles DevSecOps en CI/CD](references/ci-security-checklist.md)

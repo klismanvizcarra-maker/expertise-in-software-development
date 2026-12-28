@@ -96,3 +96,7 @@ npx eas build --profile preview --platform all
 | **Bucle de navegación en Expo Router** | Redirecciones en `useEffect` antes de montar el layout disparan advertencias de router | Usar el hook `<Redirect href="..." />` condicional dentro del render o navegar tras comprobar `rootNavigationState?.key` |
 | **Android StatusBar translúcida** | El contenido se solapa detrás de la barra de estado en Android | Configurar `StatusBar` de `expo-status-bar` y respetar los márgenes `insets.top` de `useSafeAreaInsets()` |
 | **Dimensiones fijas y rotación** | `Dimensions.get('window')` estático no actualiza valores al rotar la pantalla o abrir teclado | Usar el hook reactivo `useWindowDimensions()` en lugar del método estático |
+
+## Referencias
+
+- [Checklist React Native + Expo](references/expo-checklist.md)
