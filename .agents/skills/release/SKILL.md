@@ -66,3 +66,6 @@ Documenta siempre el plan de reversión antes de desplegar: re-despliegue del ta
 - Desplegar sin confirmación explícita del usuario.
 - Ejecutar `git push --force` o saltarse las verificaciones de CI/CD.
 - Publicar un release sin haber definido y verificado el procedimiento de rollback.
+
+## Referencias
+- [Playbook de Lanzamiento Comercial](../../templates/launch_checklist_template.md)
